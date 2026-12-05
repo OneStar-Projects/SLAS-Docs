@@ -745,7 +745,7 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 - 預設安裝排程為每日 02:30，每次最多選取 200 個待同步活動；實際時間以目標環境的排程為準。**Requested 只是排隊；SLAS 寫入 ELAT 暫存亦不等於 ELAT 已處理、發布或學生可見。** 驗收應分開核對三個階段。
 - 同步內容：
     - **活動編號**：以 SLAS 活動編號加上類別碼，例如 `SLA-2526-CC-0138`；主題加 `-001`，每個活動日一節加 `-NN`。
-    - **學生出席時數**：按出席記錄計算，向上取整至 0.25 小時，最少 0.5 小時。
+    - **學生出席時數**：按出席記錄向上取整至 0.25 小時，通常至少 0.5 小時，但不超過當日安排的總時長。例如全程出席一個 15 分鐘的活動日，記為 0.25 小時。
     - **主辦部門**：使用主辦單位的部門編號。
 - 沒有學號的出席者會被略過，區塊會列出這些人。
 
@@ -787,11 +787,11 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 ### 6.5 SAO 管理 ELAT 同步
 
-**步驟 1**：SAO 管理員點 **Management Centre → ELAT Sync**。列表顯示所有適用 ELAT 的活動，以及資料是否齊全（**Complete / Incomplete**）、ELAT 同步狀態及最後同步時間；可按活動編號或名稱搜尋。
+**步驟 1**：SAO 管理員點 **Management Centre → ELAT Sync**。列表顯示所有適用 ELAT 的活動，以及必填 ELAT 選項是否填妥（**Complete / Incomplete**）、ELAT 同步狀態及最後同步時間；可按活動編號或名稱搜尋。
 
 ![ELAT Sync 頁面](images/activity-report/r40-elat-sync-page.png)
 
-**步驟 2**：點 **Edit** 打開該活動的 ELAT 資料，欄位與 Supervisor 填寫的相同。
+**步驟 2**：點 **Edit** 打開該活動的 ELAT 資料，欄位與 Supervisor 填寫的相同。即使列表顯示 **Complete**，仍要看詳細頁的 **Missing**：系統也會核對 Supervisor 電郵、場次、出席名單等資料。列表齊全不等於可寫入 ELAT。
 
 ![ELAT Sync 編輯視窗](images/activity-report/r41-elat-sync-dialog.png)
 
@@ -800,7 +800,7 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 !!! warning "注意"
     - **Save and Request Sync** 與 **Sync Now** 不檢查報告是否已批准，請只對已批准報告的活動使用。
-    - ELAT 處理中或已處理（見 6.5 中標示「鎖定」的狀態）的活動不能再修改或重新同步。
+    - ELAT 處理中或已處理（見 6.6 中標示「鎖定」的狀態）的活動不能再修改或重新同步。
     - 錯誤訊息只有英文。
 
 ### 6.6 同步狀態
@@ -808,13 +808,15 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 | 狀態 | 意思 | 可否修改 |
 |:--|:--|:--|
 | Not synced | 尚未同步 | 可 |
-| Requested | 已請求同步，等待 ELAT 處理 | 可 |
+| Requested | 已請求同步；須另查是否已寫入 ELAT 暫存 | 可 |
 | Resync requested | 已同步過、再次請求同步 | 可 |
 | Release requested | ELAT 待發布 | 鎖定 |
 | Rejected | ELAT 已拒絕 | 鎖定 |
 | Released | ELAT 已發布 | 鎖定 |
 | In progress | ELAT 處理中 | 鎖定 |
-| Sync error | 同步出錯，**ELAT error** 欄顯示原因 | 可，修正後重新同步 |
+| Sync error | ELAT 暫存有錯誤狀態；如有回傳原因，可在 **ELAT error** 查看 | 可，修正後重新同步 |
+
+**仍在待同步、但沒有 ELAT error？** 先打開 **Edit** 查 **Missing**。若仍未能判斷，記下活動編號、請求同步時間和最後同步時間，請 SLAS 管理員核對排程日誌。SLAS 在建立 ELAT 暫存資料前出錯，不一定會在 ELAT error 顯示。
 
 ### 6.7 報告修訂後的重新同步
 
@@ -822,10 +824,10 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 | 情況 | 處理 |
 |:--|:--|
-| ELAT 端狀態為 Not synced / Requested / Resync requested / Sync error | 於下一次排程（每日 02:30）重新同步；SAO 亦可在 ELAT Sync 頁按 **Sync Now** 立即同步 |
+| ELAT 端狀態為 Not synced / Requested / Resync requested / Sync error | 由目標環境下一次排程選取後重新同步；SAO 亦可在 ELAT Sync 頁按 **Sync Now** 立即同步 |
 | ELAT 端狀態為 **Release requested / Rejected / Released / In progress**（鎖定） | 本次略過，**不視為失敗**。因請求時間仍晚於上次同步時間，排程每次執行都會再檢查一次；待 ELAT 端狀態回到可修改，系統會自動補上同步 |
 
-重新同步時，ELAT 端已存在的節次、GILO 與出席記錄會沿用原有編號更新，不再重複建立；已不在範圍內的節次及已不出席的學生，其記錄會一併移除。
+對可重新同步的暫存資料，節次、GILO 與出席記錄在匹配欄位不變時會沿用識別碼；已不在範圍內的記錄會移除。節次按日期排序編號，若增刪在前的活動日，後續日期可能對應不同識別碼。驗收時請按實際日期核對節次和出席，不要只看識別碼。
 
 !!! warning "本節尚未在實際環境驗證"
     修訂輪重新同步的流程已按上述設計實作，但**截至 2026-11 尚未有完整的實跑記錄**。首次使用時建議與我方一同核對 ELAT 端的結果。
