@@ -130,6 +130,11 @@ flowchart TD
 
 ### 4.2 社團組織導入
 
+**上傳前先核對編碼和成員（p2）：**
+- 根據下載的範本，只填與 `GroupCat_EN` 相符的 `SOCode` 或 `NSOCode`，另一欄留空。兩欄均填時，現行寫入優先用 `SOCode`；NSO 行可能對錯組織。不要用「允許更新」解決這類衝突，先修正檔案並核對目標編碼。
+- 新增的核心成員標為 Exco，角色為 `others`；已存在的同組成員會略過，不會因重新導入而從普通成員升為 Exco。匯入成功後核對組長和 Exco 名單，不只看成功筆數。
+- `GroupSupervisor` 只寫入顧問姓名文字，不等於綁定職員帳號或指定工作流審批人。
+
 - **端點**
   - 社團導入：`POST /stugroup/student-group/import-template`（`file`, `updateSupport=false`）；模板 `GET /stugroup/student-group/get-import-template`。
   - 社團成員導入：`POST /stugroup/member/import-excel`（`file`, `groupId`, `updateSupport=true`）；模板 `GET /stugroup/member/get-import-template`。
