@@ -6,7 +6,7 @@
 
 | 範圍 | 本次修訂與驗收提示 |
 | --- | --- |
-| [出席更正](activity-attendance-guide.md) | 定稿後在活動報告 Part 4 更正；正式名單在報告批准後更新。管理出席只提供入口，並非另一條審批流程。 |
+| [出席更正](activity-attendance-guide.md) | 定稿後在活動報告 Part 4 更正；正式名單在報告批准後更新。管理出席只提供入口，並非另一條審批流程。正式環境切換前須核對部署版本；舊待審申請和草稿須另外核對。 |
 | [活動報告審批](activity-report-submission-design.md) | 對齊多名 Checker 首人完成、Supervisor 退回路由、VPSLA 表態與截止、主席唯讀查看及 SAO 起草交接。 |
 | [參與者問卷](activity-report-submission-guide.md#2-參與者問卷) | 已有範本、定時／即時發送、匿名答卷和報告統計；第 0 日可在活動結束前發送，已略過與手動重試不同。現行未發催填提醒，逐人追蹤和 EGM 同步須分開驗收；正式環境郵件、排程及 AI 摘要待驗。 |
 | [ELAT 同步](activity-report-submission-guide.md#6-elat-同步) | 區分待同步、寫入暫存、ELAT 發布；現行從活動編號取學年。v3 首場日期、批准時 SSO 狀態及角色拆分尚未在此 p2 實作。 |
