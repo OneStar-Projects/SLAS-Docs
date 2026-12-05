@@ -64,7 +64,7 @@ BPMN 上的 `flow_xxx_approved` / `flow_xxx_rejected` 按 `${approved == true/fa
 
 ##### B) ⑤ Guest Endorsement / ⑥ Sponsorship / ⑥' Activity Content — 改為三值 `deanDecision`（commit `6213a252d`, 2026-05-15）
 
-Dean 端的三個審批節點自 2026-05-15 改為**三選項**：`APPROVE` / `RETURN` / `REJECT`。前端 [DeanComboApprovalForm.vue](file:///Users/hugo/codes/project/asl/slas/SLAS_UI/src/views/review/ActivityPublishReview/components/DeanComboApprovalForm.vue) 提交時同時寫入 `decision` 和兼容的 `approved`：
+Dean 端的三個審批節點自 2026-05-15 改為**三選項**：`APPROVE` / `RETURN` / `REJECT`。前端 DeanComboApprovalForm.vue 提交時同時寫入 `decision` 和兼容的 `approved`：
 
 ```ts
 await approveTask({
@@ -91,7 +91,7 @@ Dean 的綜合審批共用一個決定，但**每段（嘉賓背書 / 贊助 / �
 
 ##### 各節點 reject/return 的去向對照表
 
-以當前 [`activity_publish.bpmn20.xml`](file:///Users/hugo/codes/project/asl/slas/SLAS_PRO/slas-server/src/main/resources/processes/activity_publish.bpmn20.xml) 為準：
+以當前 `activity_publish.bpmn20.xml` 為準：
 
 | 節點 | RETURN 去向 | REJECT 去向 | 業務含義 |
 |:----|:----------|:----------|:--------|
@@ -102,11 +102,11 @@ Dean 的綜合審批共用一個決定，但**每段（嘉賓背書 / 贊助 / �
 | ⑥' Activity Content | `supervisorsReviewTask` | `endEventRejected` | 同上 |
 | ⑦ Final Guest（VPRD） | `chairPersonDecisionTask`（NSOA, RETURN_TO_CHAIR）/ `activityContentApprovalTask`（非 NSOA, RETURN_TO_DEAN） | （無 reject 路徑） | VPRD 專屬服務節點，詳見 §1.5.3 |
 
-> 注意：上述 ④ EO「回到 Supervisor」並非 bug 而是 BPMN `<!-- EO returns → back to Supervisors (no reject path) -->` 等明文設計；⑤⑥⑥' Dean 自 `6213a252d` 起新增了**獨立 REJECT 路徑**，與 RETURN 不再等價，UI 也分為三個按鈕並有不同確認文案（見 [zh-hk approval.json](file:///Users/hugo/codes/project/asl/slas/SLAS_UI/src/language/locales/zh-hk/approval.json) 的 `returnToSupervisors` / `rejectToApplicant`）。
+> 注意：上述 ④ EO「回到 Supervisor」並非 bug 而是 BPMN `<!-- EO returns → back to Supervisors (no reject path) -->` 等明文設計；⑤⑥⑥' Dean 自 `6213a252d` 起新增了**獨立 REJECT 路徑**，與 RETURN 不再等價，UI 也分為三個按鈕並有不同確認文案（見 zh-hk approval.json 的 `returnToSupervisors` / `rejectToApplicant`）。
 
 ##### Dean `REJECT` 路徑的通知行為（commit `6213a252d`）
 
-當 Dean 在 ⑤/⑥/⑥' 任一節點選擇 `REJECT`，[`BpmTaskNotificationAsyncService`](file:///Users/hugo/codes/project/asl/slas/SLAS_PRO/slas-module-bpm/slas-module-bpm-biz/src/main/java/hk/eduhk/sao/slas/module/bpm/service/task/BpmTaskNotificationAsyncService.java) 會額外通知**歷史已參與此流程的審批人**：
+當 Dean 在 ⑤/⑥/⑥' 任一節點選擇 `REJECT`，`BpmTaskNotificationAsyncService` 會額外通知**歷史已參與此流程的審批人**：
 
 - 申請人本人（一定通知）
 - 該流程啟動以來所有已完成的 IRG / VP / Supervisor 等審批人（透過 `resolveHistoricActivityPublishParticipantIds` 從 `historyService` 提取）
@@ -209,7 +209,7 @@ Dean 的綜合審批共用一個決定，但**每段（嘉賓背書 / 贊助 / �
 
 `RespVO` 同步暴露 `editingUserId / editingExpireAt`，活動列表據此渲染「編輯中」徽章。
 
-**`editingUserName` 字段**（commit `ca89f930c`, 2026-05-18）：列表接口 `GET /activity/page` 額外返回 `editingUserName`，由後端 `populateEditingUserNames` 透過 [`UserDisplayNameUtils.resolve(user)`](file:///Users/hugo/codes/project/asl/slas/SLAS_PRO/slas-module-activity/slas-module-activity-biz/src/main/java/hk/eduhk/sao/slas/module/activity/util/UserDisplayNameUtils.java) 解析持鎖人的顯示名（`nickname → username` fallback）。解析時用 `DataPermissionUtils.executeIgnore` **繞過數據權限**，確保即使當前用戶看不到該持鎖人所在部門，徽章也能展示「正被 XXX 編輯」而不是只顯示 ID。解析失敗時 `editingUserName = null`，前端應 fallback 顯示 ID 或「他人」字樣。
+**`editingUserName` 字段**（commit `ca89f930c`, 2026-05-18）：列表接口 `GET /activity/page` 額外返回 `editingUserName`，由後端 `populateEditingUserNames` 透過 `UserDisplayNameUtils.resolve(user)` 解析持鎖人的顯示名（`nickname → username` fallback）。解析時用 `DataPermissionUtils.executeIgnore` **繞過數據權限**，確保即使當前用戶看不到該持鎖人所在部門，徽章也能展示「正被 XXX 編輯」而不是只顯示 ID。解析失敗時 `editingUserName = null`，前端應 fallback 顯示 ID 或「他人」字樣。
 
 #### 1.6.3 端點
 
@@ -491,7 +491,7 @@ Dean 的綜合審批共用一個決定，但**每段（嘉賓背書 / 贊助 / �
 | 142 | Activity Application Checker | 對活動內容作詳細審查（由 Coordinator 指派） |
 | 116 | Supervisor | 對組織與活動的第一級審核員；多人並行（由活動數據逐活動指派） |
 | 141 | EO Venue Reviewer | 審批校園場地相關使用 |
-| 149 | Dean | 外部嘉賓背書、贊助審批與活動內容 / 預算審批 |
+| 149 | Activity Application Reviewer（候選組） | 外部嘉賓背書、贊助審批與活動內容 / 預算審批 |
 | 150 | Delegate | 外部嘉賓背書、贊助審批與活動內容 / 預算審批 |
 | 151 | VP(RD) | 外部嘉賓審批 |
 | 152 | VP(RD) Delegate | 外部嘉賓審批委派角色 |
@@ -516,8 +516,8 @@ Dean 的綜合審批共用一個決定，但**每段（嘉賓背書 / 贊助 / �
 > **實作備註【开发参考】**
 > 1. 活動發布流程的 `coordinatorGroupId` 為 `115`（`Coordinator`）。
 > 2. 當前運行時代碼已把 guest 相關變量拆成三組：`guestEndorsementGroupIds = 149,150`、`sponsorshipApproverGroupIds = 149,150`、`vprdApproverGroupIds = 151,152`。
-> 3. `Head (148)` 雖仍存在於 `SYSTEM_ROLE` 裡，但**當前 `activity_publish` BPMN 標準主線不再把 148 放入候選組**；Guest Endorsement 與 Sponsorship Approval 的實際候選組都是 `149,150`，即 `Dean / Delegate`。
-> 4. **角色 142 名稱有歧義（資料 vs 同步代碼）**：SQL 補丁 `sql/patch/0004_017_update_approval_role_names.sql` 已將 142 重命名為 `Activity Application Checker`（本文採用此口徑，與 §2.1 表中 `142 | Activity Application Checker` 一致）；但運行時 `slas-module-bpm/.../BpmUserSyncService.java`（`createGroupIfNotExists("142", "Sponsorship Approver", ...)`）仍硬編碼為 **舊名 `Sponsorship Approver`**，服務啟動執行用戶 / 群組同步時可能會把名稱覆寫回舊口徑。若部署環境介面上看到 142 顯示為 `Sponsorship Approver`，以本文 SQL 補丁口徑為準，並建議同步修正 `BpmUserSyncService.java` 的硬編碼。
+> 3. `Head (148)` 雖仍存在於 `SYSTEM_ROLE` 裡，但**當前 `activity_publish` BPMN 標準主線不再把 148 放入候選組**；Guest Endorsement 與 Sponsorship Approval 的實際候選組都是 `149,150`。審批節點可使用業務名稱；149／150 是程式候選組 ID，不代表部署介面的角色顯示名稱。
+> 4. **角色與流程候選組不可混為一談。** 142 是 Checker 使用的角色／候選組識別；顯示名稱需對照目標環境角色及 Flowable 群組。`createGroupIfNotExists` 只在群組不存在時建立，不會覆寫既有群組。
 
 ### 2.3 多人並行 / 候選組規則
 
@@ -1154,7 +1154,7 @@ flowchart TD
 | 116 | Supervisor | ③ Supervisor 審核 (多實例) | 同上 | 同上 |
 | - | （系統聚合）| auto: 聚合 Supervisor 投票 | 規則(first-wins 短路)：第一個 `RETURN` → 整體 `RETURN`;第一個 `REJECT` → 整體 `REJECT`(即時取消其他待辦);全員 `RECOMMEND` → 整體 `RECOMMEND`。第一個終局票說了算、後續無法覆蓋（commit `82443a610`），詳見 §1.5.3.1 | `RECOMMEND` → ④ EO 審批（如涉及 `campus public venue` 或課後使用）或進入 ⑤ 嘉賓背書/⑥ 贊助/⑥' 內容審批 序列;`RETURN` → 流程結束（`RETURNED`）;`REJECT` → 流程結束（`REJECTED`） |
 | 141 | EO Venue Reviewer | ④ EO 審批 | 審批 `campus public venue` 與課後使用（僅當 Supervisor 在 ③ 確認其中任一項成立時觸發） | 通過 → 進入 ⑤ 嘉賓背書/⑥ 贊助/⑥' 內容審批 序列;退回 → 回到 ③ Supervisor 重新審核（見 §1.5.1） |
-| 149 | Dean | ⑤ 嘉賓背書 / ⑥ 贊助審批 / ⑥' 活動內容審批 (候選組之一) | 對外部嘉賓先作背書，承接贊助審批，並對活動內容 / 預算作必經的最終把關 | ⑤ 通過 → ⑥（如有贊助）或 ⑥'；⑥ 通過 → ⑥'；⑥' 通過 → 進入 NSOA / 非 NSOA 分流；⑤/⑥/⑥' 任一退回 → 回到 ③ Supervisor 重新審核；任一拒絕 → 流程結束（`REJECTED`）（見 §1.5.1） |
+| 149 | Activity Application Reviewer（候選組） | ⑤ 嘉賓背書 / ⑥ 贊助審批 / ⑥' 活動內容審批 (候選組之一) | 對外部嘉賓先作背書，承接贊助審批，並對活動內容 / 預算作必經的最終把關 | ⑤ 通過 → ⑥（如有贊助）或 ⑥'；⑥ 通過 → ⑥'；⑥' 通過 → 進入 NSOA / 非 NSOA 分流；⑤/⑥/⑥' 任一退回 → 回到 ③ Supervisor 重新審核；任一拒絕 → 流程結束（`REJECTED`）（見 §1.5.1） |
 | 150 | Delegate | ⑤ 嘉賓背書 / ⑥ 贊助審批 / ⑥' 活動內容審批 (候選組之一) | 與 Dean 共用候選組，先到先審 | 同 ⑤ / ⑥ / ⑥' 各自的下一環節 |
 | 151 | VP(RD) | ⑦ 最終嘉賓審批 (候選組之一) | 最新 BPMN 中的最終外部嘉賓審批角色；`非 NSOA` 直接進入，`NSOA` 於 `Chair PASS` 後進入；走 `guestApprovalDecision` 專屬端點 | `APPROVE` → 直接發布;`RETURN_TO_DEAN`（非 NSOA only）→ 回到 ⑥' Dean / Delegate 活動內容審批;`RETURN_TO_CHAIR`（NSOA only）→ 回到 ⑭ Chair（見 §1.5.3） |
 | 152 | VP(RD) Delegate | ⑦ 最終嘉賓審批 (候選組之一) | VP(RD) 委派角色，與 VP(RD) 共候選組 | 同 VP(RD) |

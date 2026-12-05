@@ -27,6 +27,12 @@
 
 ### 1.0 基線之後的授權變更紀錄
 
+**p2 驗收入口（不等於已授權）：**
+- 與活動有關的 Student OC，可從活動入口進入活動報告；仍以報告狀態、身分與資料範圍判斷可看／可改。
+- SAO 的 **Management Centre → Survey Templates／ELAT Sync** 分別管理問卷與 ELAT；審批人從 My Todo／Done 的「活動報告」分類進入相應任務。
+- 出席更正現於報告 Part 4 辦理。舊的 `activity:attendance:change:*` 屬歷史流程，不用於驗收獨立更正入口。
+- 角色 142／149 須分別核對系統角色、Flowable 候選組及介面名稱；不能僅憑 ID 推斷某人在 UAT 或正式環境有權處理。
+
 | 日期 | 變更 | 涉及角色 |
 |---|---|---|
 | 2026-05-15 | 新增 Supervisor 活動審批權限 | Supervisor |
@@ -366,8 +372,6 @@
 | `activity:report:create`／`update` | 建立、修改活動報告 | Group Leader |
 | `activity:report:submit` | 提交活動報告（送 OC 聯署） | Group Leader、Student |
 | `activity:report:approve` | 處理活動報告審批待辦 | Coordinator、Checker、Supervisor、VPSLA Secretary、VPSLA Member、Activity Application Reviewer、Delegate |
-| `activity:attendance:change:query`／`create`／`submit` **〔新〕** | 查看、建立、提交出席變更申請；其中 `submit` 用於撤回已提交的申請 | Student、Group Leader、Coordinator、Supervisor、SuperAdmin - Dev |
-| `activity:attendance:change:approve` **〔新〕** | 出席變更審批：Checker 檢查、Supervisor 推薦 | Checker、Supervisor、SuperAdmin - Dev（Checker 另獲 `query`） |
 | `stugroup:reviewer-management:manage` **〔新〕** | 審批人管理 | 見 §1.15 |
 | `stugroup:review-group:manage` **〔新〕** | 管理註冊審議組（審議組／申訴組的主席、秘書及成員） | 見 §1.15 |
 | `stugroup:renew-code:manage` **〔新〕** | 簽發、撤銷續期驗證碼（查閱組織清單的「續期驗證碼」面板） | SAO Administrator、SuperAdmin - Dev |
@@ -376,7 +380,7 @@
 
 > 註：
 > - 活動報告除權限標識外，系統亦按「是否為該活動的建立人或籌委（OC）成員」核對可否查看及提交；審批則按流程指派核對。
-> - 出席變更申請的**建立、提交與查看**目前只要求已登入，申請資格由系統按業務規則另行核對；`query`／`create` 兩個權限標識主要供選單管理使用。實際以權限標識把關的是「Checker 檢查」「Supervisor 推薦」（`approve`）與「撤回已提交申請」（`submit`）。
+> - 定稿後的出席更正按活動報告的起草與審批權限辦理，不以舊出席變更的操作權限表為準。
 > - 上述權限若部署到新環境時未一併建立權限資料，對應操作會被拒絕存取；部署後請以 §1 的查詢核對。
 
 ---
