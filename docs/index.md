@@ -1,5 +1,20 @@
 # SLAS 文檔（給客戶版）
 
+## 修改調整總結｜2026-12-07
+
+本次對照 SLAS_UI `p2`（`b7761b00`）及 SLAS_PRO `p2`（`239b7d41`）修訂文檔。**下列「已實作」指這兩個提交的源碼；不代表正式環境已部署或通過驗收。** 正式驗收請先核對部署版本、角色配置和排程。
+
+| 範圍 | 本次修訂與驗收提示 |
+| --- | --- |
+| [出席更正](activity-attendance-guide.md) | 定稿後在活動報告 Part 4 更正；正式名單在報告批准後更新。管理出席只提供入口，並非另一條審批流程。正式環境切換前須核對部署版本；舊待審申請和草稿須另外核對；「已辦」不等於當輪名單快照。 |
+| [活動報告審批](activity-report-submission-design.md) | 對齊多名 Checker 首人完成、Supervisor 退回路由、VPSLA 表態與截止、主席唯讀查看及 SAO 起草交接。VPSLA 截止由排程關閉，不應把截止時間視為提交當刻必然被擋。 |
+| [參與者問卷](activity-report-submission-guide.md#2-參與者問卷) | 已有範本、定時／即時發送、匿名答卷和報告統計；第 0 日可在活動結束前發送，已略過與手動重試不同。現行未發催填提醒，逐人追蹤和 EGM 同步須分開驗收；正式環境郵件、排程及 AI 摘要待驗。 |
+| [ELAT 同步](activity-report-submission-guide.md#6-elat-同步) | 區分待同步、寫入暫存、ELAT 發布；實際排程依環境，ELAT 鎖定不等於 SLAS 欄位不能儲存。現行從活動編號取學年。v3 首場日期、批准時 SSO 狀態及角色拆分尚未在此 p2 實作。 |
+| [學生組織續期](student-org-workflow-flowcharts.md) | 補充由「已辦」打開舊輪次及退回重提的驗收步驟。 |
+| [通知](activity-lifecycle-notification-design.md)、[權限](roles-menus-permissions-matrix.md)、[事件](incident-report-guide.md)、[導入](import-modules-guide.md) | 清楚區分歷史入口、現行流程及需要按環境核對的項目；示範使用由管理員分配的測試帳號。 |
+
+
+
 > 本倉庫存放 **Student-Led Activities System（SLAS）** 對客戶開放的設計與操作文檔。
 > 倉庫內容分為兩大類：**設計文檔**（說明功能與流程的設計邏輯）與 **操作文檔**（步驟化指引，方便讀文檔就能完成測試 / 驗收）。
 
