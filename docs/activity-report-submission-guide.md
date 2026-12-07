@@ -81,7 +81,7 @@ flowchart TD
     I -->|"是"| K["VPSLA Secretary → Members 表態<br/>→ 共識 → Chairperson 批准"]
     J --> L(["已批准"])
     K --> L
-    L --> M["當晚 02:30 同步到 ELAT"]
+    L --> M["待同步 → 寫入 ELAT 暫存 → ELAT 發布"]
 ```
 
 ### 1.2 角色與職責
@@ -115,7 +115,7 @@ flowchart TD
 
 ## 2. 參與者問卷
 
-活動結束後，系統按 SAO 設定的時間，自動向**所有曾簽到的參與者**發送一份匿名問卷。問卷結果自動匯總到活動報告：
+系統按活動結束日期及 SAO 設定的時間，自動向**所有曾簽到的參與者**發送一份匿名問卷。問卷結果自動匯總到活動報告：
 
 - **選擇題與評分題**：系統統計每個選項的人數及百分比、評分分佈及平均分。
 - **文字題**：由 AI 生成英文總結；Supervisor 審批時可修訂。
@@ -656,7 +656,7 @@ NSOA 活動在全體 Supervisor 推薦後，改由 VPSLA 審批：
 1. **VPSLA Secretary 選組**：選擇傳閱小組（**VPSLA Group**）並設定投票截止時間（**Voting Deadline**），兩者必填；或退回（重做檢查與推薦）。
 2. **VPSLA Members 表態**：小組成員並行表態，每人選 **Approve**、**Neutral** 或 **Return**（選 Return 須填寫意見）。
     - Return 只是一票意見，**不會立即退回報告**，由 Secretary 看結果後決定。
-    - 到了投票截止時間，未表態的成員自動計為「**Neutral**（截止未表態）」，表態階段結束。
+    - 截止排程關閉投票後，未表態的成員計為「**Neutral**（截止未表態）」。請在設定時間前提交，不要把排程尚未關閉視為延期。
     - 同一期間，所選小組的 **Chairperson** 收到「Activity Report Under VPSLA Review」通知，可**唯讀**查看報告及本輪表態，不參與投票。
 3. **VPSLA Secretary 共識**：全員表態或截止後，Secretary 看表態統計，選擇**確認共識**送交 Chairperson，或退回（重做檢查與推薦）。
 4. **VPSLA Chairperson 審批**：批准即結案；退回則回到 Secretary 共識環節。
@@ -745,7 +745,7 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 ### 6.3 同步時間與內容
 
-- 報告**最終批准**時，系統把該活動標記為「Requested（待同步）」。
+- 報告**最終批准**後會觸發同步請求；請在 ELAT Sync 核對是否已標記為「Requested（待同步）」。
 - 預設安裝排程為每日 02:30，每次最多選取 200 個待同步活動；實際時間以目標環境的排程為準。**Requested 只是排隊；SLAS 寫入 ELAT 暫存亦不等於 ELAT 已處理、發布或學生可見。** 驗收應分開核對三個階段。
 - 同步內容：
     - **活動編號**：以 SLAS 活動編號加上類別碼，例如 `SLA-2526-CC-0138`；主題加 `-001`，每個活動日一節加 `-NN`。
@@ -799,17 +799,17 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 ![ELAT Sync 編輯視窗](images/activity-report/r41-elat-sync-dialog.png)
 
-- **Save and Request Sync**：儲存並標記為待同步，交由目標環境下一次排程處理。
-- **Sync Now**：儲存並立即同步。
+- **Save and Request Sync**：儲存並標記為待同步，由目標環境的排程選取後處理，不保證下一批執行。
+- **Sync Now**：先儲存，再嘗試寫入 ELAT 暫存；不會直接發布。
 
 !!! warning "注意"
     - **Save and Request Sync** 與 **Sync Now** 不檢查報告是否已批准，請只對已批准報告的活動使用。
-    - ELAT 處理中或已處理（見 6.6 中標示「鎖定」的狀態）的活動不能再修改或重新同步。
+    - ELAT 鎖定（見 6.6）會阻止覆寫 ELAT 暫存，不代表不能儲存 SLAS 欄位。若 **Sync Now** 因鎖定未能寫入，先前儲存的 SLAS 欄位仍可能已生效。
     - 錯誤訊息只有英文。
 
 ### 6.6 同步狀態
 
-| 狀態 | 意思 | 可否修改 |
+| 狀態 | 意思 | ELAT 暫存覆寫 |
 |:--|:--|:--|
 | Not synced | 尚未同步 | 可 |
 | Requested | 已請求同步；須另查是否已寫入 ELAT 暫存 | 可 |
@@ -828,8 +828,8 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 | 情況 | 處理 |
 |:--|:--|
-| ELAT 端狀態為 Not synced / Requested / Resync requested / Sync error | 由目標環境下一次排程選取後重新同步；SAO 亦可在 ELAT Sync 頁按 **Sync Now** 立即同步 |
-| ELAT 端狀態為 **Release requested / Rejected / Released / In progress**（鎖定） | 本次略過，**不視為失敗**。因請求時間仍晚於上次同步時間，排程每次執行都會再檢查一次；待 ELAT 端狀態回到可修改，系統會自動補上同步 |
+| ELAT 端狀態為 Not synced / Requested / Resync requested / Sync error | 由目標環境的排程選取後嘗試重新寫入暫存；SAO 也可按 **Sync Now** 嘗試寫入 |
+| ELAT 端狀態為 **Release requested / Rejected / Released / In progress**（鎖定） | 本次略過，不覆寫 ELAT 暫存。後續是否寫入，須等排程再次選取、ELAT 解鎖且資料符合要求；已發布資料的更正請由 SAO 核對 ELAT 端的處理方式 |
 
 對可重新同步的暫存資料，節次、GILO 與出席記錄在匹配欄位不變時會沿用識別碼；已不在範圍內的記錄會移除。節次按日期排序編號，若增刪在前的活動日，後續日期可能對應不同識別碼。驗收時請按實際日期核對節次和出席，不要只看識別碼。
 
@@ -875,11 +875,11 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 1. SAO 確認發送時間及預設範本（[2.2](#22-設定發送時間sao)、[2.4](#24-管理範本與設定預設sao)）。
 2. 到發送時間後，參與者從站內信填寫問卷（[2.7](#27-參與者填寫問卷)）。
 3. OC 在 Manage Activity Reports 建立報告，填寫五個部分；Part 4 可見問卷即時統計。
-4. 點 **Start Endorsement** → 狀態轉 Pending Endorsement；其餘 OC 逐一簽署 → 狀態轉 Submitted。驗證：Part 4 問卷統計已凍結，約一分鐘後出現 AI 總結。
+4. 點 **Start Endorsement** → 狀態轉 Pending Endorsement；其餘 OC 逐一簽署 → 狀態轉 Submitted。驗證：Part 4 問卷統計已凍結，若 AI 服務設定正常，待背景生成完成後可查看總結。
 5. Coordinator 分派：**不選 Checker**，確認 Supervisors → **Assign and Submit**。
 6. Supervisor：修訂 AI 總結 → 填寫 ELAT Information → **Recommend**（多位 Supervisor 須全部推薦）。
 7. Reviewer → **Approve**。驗證：報告 Approved；ELAT Sync 頁面該活動為「Requested」。
-8. 翌日 02:30 後，驗證 ELAT 同步狀態已更新；或由 SAO 在 ELAT Sync 點 **Sync Now** 立即同步。
+8. 按測試環境的排程查看該活動是否已寫入 ELAT 暫存；或由 SAO 按 **Sync Now** 嘗試寫入。ELAT 發布與學生可見須另外驗證。
 
 ### 8.3 主線 B — 含 Checker
 
@@ -975,7 +975,7 @@ SAO 在 View Activity List 對一份待聯署的報告執行 **Transfer Report D
 不會。Return 只是一票意見，由 Secretary 在共識環節看全體表態後決定。
 
 **Q9：報告批准後，ELAT 甚麼時候會有資料？**
-批准當晚 02:30 自動同步。需要立即同步時，SAO 可在 ELAT Sync 頁面點 **Sync Now**。
+最終批准後會觸發同步請求。待排程選取並成功寫入，ELAT 才收到暫存資料；學生可見須等 ELAT 發布。SAO 可用 **Sync Now** 嘗試寫入暫存，但不能跳過鎖定。
 
 **Q10：ELAT 同步失敗怎麼辦？**
 在 ELAT Sync 頁面打開該活動，查看 **ELAT error** 欄的原因及「Missing」清單，補齊資料後點 **Sync Now** 或 **Save and Request Sync**。

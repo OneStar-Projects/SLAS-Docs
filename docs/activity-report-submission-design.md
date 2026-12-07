@@ -259,7 +259,7 @@ flowchart TD
 
 - **誰**：所選小組的成員（**主席不列入審閱名單**），多人並行。
 - **動作**：Approve／Neutral／Return；Return 須寫意見，並不直接退回流程。
-- **截止**：未投票者按 Neutral 結算，交 Secretary 確認共識。Chairperson 同期可唯讀查看，不參與投票。
+- **截止**：截止排程關閉投票時，未投票者按 Neutral 結算，交 Secretary 確認共識。現行提交動作未另外按時間拒絕；排程尚未關閉時，不保證逾時提交會被阻止。Chairperson 同期可唯讀查看，不參與投票。
 
 ### ⑦ NSOA：VPSLA 共識確認
 
