@@ -359,9 +359,15 @@ flowchart TD
 
 - 該活動**籌委會（OC）的成員**——活動申請時登記在 OC 名單上的學生；
 - 該活動的**建立人**；
-- 活動所屬學生組織的 **Group Leader**。
+- 主辦學生組織**在活動所屬屆別**的 ExCo（Group Leaders，即該屆註冊名單上的全體幹事）。
 
-報告建立後，報告 OC 名單上的人都能開啟報告（查看與簽署）。
+以下人士可以**唯讀**查看報告（包括附件及詳細出席），在「管理活動報告」中按「查看」開啟，畫面不會顯示儲存或聯署按鈕：
+
+- 報告 OC 名單上的成員（另可簽署）；
+- 協辦單位**同一屆別**的 ExCo；
+- 主辦組織**其後各屆**的 ExCo（活動所屬學年及其後 6 個學年內）。
+
+換屆後，新一屆 ExCo 只能查看上一屆活動的報告，不能修改；屆中被移除的 ExCo 成員失去按屆別取得的權限。詳細規則見設計文件 §1.12。
 
 起草條件：
 
@@ -879,7 +885,7 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 | 頁面 | 選單 | 使用者 |
 |:--|:--|:--|
-| 管理活動報告 | Organiser Centre → Manage Activity Reports | 活動 OC、建立人、Group Leader |
+| 管理活動報告 | Organiser Centre → Manage Activity Reports | 活動 OC、建立人、活動所屬屆別的 ExCo（編輯）；協辦單位及其後各屆 ExCo（唯讀） |
 | 活動報告（填寫 / 簽署） | 從上一頁或站內通知進入 | 活動 OC |
 | 報告審批 | To-do List → Handle | 各審批角色 |
 | 問卷範本 | Management Centre → Survey Templates | SAO 管理員 |
