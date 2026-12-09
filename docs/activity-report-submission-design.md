@@ -235,11 +235,11 @@
 5. **計算時點**：Coordinator 待辦在流程啟動時、Reviewer 待辦在該環節開始時，按當時的設定計算候選人；之後修改負責單位不會改動已建立的待辦。其後才獲授角色的人，只在同一規則下符合時才加入已開啟的待辦。
 6. **適用範圍**：本規則適用於活動報告審批（`activity_report_approval` 第 8 版起；第 7 版或以前已啟動的報告維持原有的全體候選）。活動申請（`activity_publish`）不受影響，仍沿用其原有做法：待辦按 `ACTIVITY.DEPT_ID` 過濾，已設負責單位而不涵蓋該單位者看不到待辦。
 
-**SAO 如何設定 Coordinator 的負責單位**
+**如何設定 Coordinator 的負責單位**
 
-1. 以 SAO 管理員登入，進入「系統管理 → 用戶管理」，找到該同事，在該行的操作選單選「分配角色」。
-2. 勾選 Coordinator 角色後，下方出現「角色【Coordinator】可查看的部門數據範圍」部門樹；選取其負責的單位（可多選，選上級即包括所有下級）。
-3. 儲存即生效，之後開始的 Coordinator / Reviewer 環節按新設定分派。Activity Application Reviewer / Delegate 的負責學院以同一方法設定。
+1. 以系統管理員（System Admin (OCIO) 或 SuperAdmin）登入，進入「User Management → User Accounts」，以用戶名搜尋該同事，按該行 Operation 欄的「Assign Role」圖示（第二個圖示）。（SAO 管理員角色目前沒有此頁的權限；SAO 需要調整時，請通知系統管理員，或由客戶決定是否把此頁開放給 SAO 管理員。）
+2. 對話框的 Role Management 已勾選 Coordinator 時，下方顯示「Role [Coordinator] can view department data scope」部門樹；選取其負責的單位（可多選，選上級即包括所有下級；選 EdUHK 即全部單位）。
+3. 按 Confirm 即生效，之後開始的 Coordinator / Reviewer 環節按新設定分派。Activity Application Reviewer / Delegate 的負責學院以同一方法設定。
 
 ---
 
