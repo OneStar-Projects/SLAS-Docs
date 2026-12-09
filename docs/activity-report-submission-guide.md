@@ -91,10 +91,10 @@ flowchart TD
 |:--|:--|
 | 活動 OC（含活動建立人、所屬學生組織 Group Leader） | 起草及修改報告、發起及撤回聯署、簽署；查看問卷即時統計 |
 | 活動參與者（曾簽到者） | 匿名填寫問卷，每人一次 |
-| Coordinator | 分派 Checker 與 Supervisors，或退回學生 |
+| Coordinator | 分派 Checker 與 Supervisors，或退回學生（只收到負責單位涵蓋主辦組織託管單位的報告；無人負責該單位時全體 Coordinator 收到） |
 | Activity Application Checker | 檢查通過，或退回學生 |
 | Supervisor | 推薦，或退回 Checker（本輪有 Checker 時）/ 學生；修訂問卷 AI 總結；填寫 ELAT 資料 |
-| Activity Application Reviewer／Delegate | 批准或退回（非 NSOA） |
+| Activity Application Reviewer／Delegate | 批准或退回（非 NSOA；按託管單位所屬學院分派，無人負責時全體收到） |
 | VPSLA Secretary | 選擇傳閱小組及投票截止時間；看投票結果後確認共識或退回（NSOA） |
 | VPSLA Members | 表態：Approve / Neutral / Return（NSOA） |
 | VPSLA Chairperson | 成員表態期間可唯讀查看報告；最終批准或退回（NSOA） |
@@ -604,6 +604,8 @@ flowchart TD
 ![報告審批頁](images/activity-report/r26-report-approval-page.png)
 
 ### 5.3 Coordinator 分派
+
+待辦只發給負責單位涵蓋主辦組織託管單位的 Coordinator；沒有人負責該單位時，全體 Coordinator 都會收到。負責單位由 SAO 於「用戶管理 → 分配角色」設定，詳見設計文件 §1.13。
 
 操作區有 **Assign and Submit** 與 **Return** 兩個選項。
 

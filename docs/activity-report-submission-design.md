@@ -175,7 +175,7 @@
 
 ### 1.11 流程外調整 Checker 與 Supervisor（2026-12）
 
-按 2026-12-02 客戶意見，人員調動時不必退回報告重來：**SAO 管理員與 Coordinator** 可於「查閱活動清單」每行的「活動指導及審查員」按鈕打開對話框，分兩部分調整。每次調整都須填寫原因，並記入對話框下方的「變更記錄」（操作人、時間、新增 / 移除的人、原因）。
+按 2026-12-02 客戶意見，人員調動時不必退回報告重來：**SAO 管理員與 Coordinator** 可於「查閱活動清單」每行的「活動指導及審查員」按鈕打開對話框，分兩部分調整（Coordinator 只限負責單位涵蓋主辦組織託管單位的活動；無人符合時全體 Coordinator 均可，見 §1.13）。每次調整都須填寫原因，並記入對話框下方的「變更記錄」（操作人、時間、新增 / 移除的人、原因）。
 
 **A. 審批中的活動報告**（只在該活動有報告正在審批時出現；Coordinator 尚未分派時只顯示提示）
 
@@ -216,6 +216,31 @@
 - **協辦單位資料**：協辦單位原本只存於申請表內容中，現另存於 `ACTIVITY.CO_ORG_GROUP_ID_ONE / _TWO`（patch 0004_116 已從申請表回填），每次儲存申請時更新。
 - 審批人員（Coordinator、Checker、Supervisor、VPSLA 等）仍經審批頁查看，不受本節影響。
 
+### 1.13 按託管單位分派 Coordinator 與 Reviewer（2026-12）
+
+按 2026-12-08 客戶答覆（第 3.1 項），報告的 Coordinator 及 Activity Application Reviewer / Delegate 按**主辦組織的託管單位**分派：
+
+| 環節 | 候選人 | 無人符合時 |
+|:--|:--|:--|
+| ① Coordinator 分派 | 持有 Coordinator 角色，且其負責單位涵蓋主辦組織託管單位（該單位本身或其任何上級單位）的人 | 全體 Coordinator |
+| ④ Reviewer 審批（非 NSOA） | 持有 Activity Application Reviewer 或 Delegate 角色，且其負責單位涵蓋託管單位**所屬學院**（或其上級）的人 | 全體 Reviewer / Delegate |
+| 流程外調整 Checker / Supervisor（§1.11） | SAO 管理員；Coordinator 只限負責單位涵蓋該託管單位的人 | 全體 Coordinator |
+
+**資料來源**
+
+1. **託管單位**：學生組織的 `STUDENT_GROUP.DEPT_ID`。註冊或匯入組織時，由學院代碼（`FACULTY_PREFIX`）、部門代碼（`DEPT_PREFIX`）或 SAO 小組代碼（`SAO_TEAM_PREFIX`）決定：有 SAO 小組取 SAO 之下該小組的單位，否則取部門，否則取學院；顯示名稱另存於 `ORGANISING_UNIT_CUSTODIAN_EN / TC / SC`。組織未有託管單位時，改用活動申請時記下的 `ACTIVITY.DEPT_ID`（同樣抄自主辦組織）。
+2. **部門樹**：`SYSTEM_DEPT`，以 `PARENT_ID` 連接上下級；根節點為 EdUHK。**所屬學院**即託管單位在根節點之下的那一層（學院、學系以外的單位如 SAO、各中心亦在此層）；託管單位本身在此層時即為其本身。例：SAO 小組 HMS 的單位 → 所屬學院為 SAO。
+3. **負責單位**：用戶每個角色各自的數據範圍 `SYSTEM_USER_ROLE.SCOPE`（部門編號的 JSON 陣列，RM-266）。Coordinator、Activity Application Reviewer、Delegate 三個角色均為「自定義數據範圍」角色。所選單位**包括其所有下級單位**；系統**不會**自動加入用戶本人所屬的部門。選了 EdUHK（根節點）即涵蓋所有單位。
+4. **無人符合時退回全體**：沒有任何人的負責單位涵蓋該單位（包括所有人均未設定負責單位），候選人即為該角色的全體人員，與以往相同。過渡期如由 SAO 同事以 Coordinator 身分處理所有單位，只需把其負責單位設為 EdUHK；他們便與該單位的 Coordinator 一同收到待辦。
+5. **計算時點**：Coordinator 待辦在流程啟動時、Reviewer 待辦在該環節開始時，按當時的設定計算候選人；之後修改負責單位不會改動已建立的待辦。其後才獲授角色的人，只在同一規則下符合時才加入已開啟的待辦。
+6. **適用範圍**：本規則適用於活動報告審批（`activity_report_approval` 第 8 版起；第 7 版或以前已啟動的報告維持原有的全體候選）。活動申請（`activity_publish`）不受影響，仍沿用其原有做法：待辦按 `ACTIVITY.DEPT_ID` 過濾，已設負責單位而不涵蓋該單位者看不到待辦。
+
+**SAO 如何設定 Coordinator 的負責單位**
+
+1. 以 SAO 管理員登入，進入「系統管理 → 用戶管理」，找到該同事，在該行的操作選單選「分配角色」。
+2. 勾選 Coordinator 角色後，下方出現「角色【Coordinator】可查看的部門數據範圍」部門樹；選取其負責的單位（可多選，選上級即包括所有下級）。
+3. 儲存即生效，之後開始的 Coordinator / Reviewer 環節按新設定分派。Activity Application Reviewer / Delegate 的負責學院以同一方法設定。
+
 ---
 
 ## 2. 角色與職責
@@ -226,14 +251,14 @@
 |:--|:--|:--|:--|
 | Group Leader | 流程外 | 活動建立人、活動 OC 成員，或活動所屬學生組織的組長（見 §1.2 門檻 3） | 建立 / 編輯報告、發起與撤回共簽 |
 | OC 成員 | 流程外 | 活動成員中角色屬於 OC 者 | 簽署；末簽觸發流程啟動 |
-| Coordinator | 分派 | 全體 Coordinator 為候選人 | 分派 / 退回 |
+| Coordinator | 分派 | 負責單位涵蓋主辦組織託管單位的 Coordinator；無人符合時全體 Coordinator（§1.13） | 分派 / 退回 |
 | Activity Application Checker | 檢查 | Coordinator 可指定多人 | 檢查通過 / 退回 Group Leader |
 | Supervisor | 推薦 | 由 Coordinator 確認或調整審批者 | 推薦 / 退回 Checker（本輪有 Checker 時）或 Group Leader |
 | VPSLA Secretary | 選組傳閱、共識確認 | 全體 VPSLA Secretary 為候選人 | 選組傳閱、共識確認 / 退回 |
 | VPSLA Members | 審閱 | 由所選 VPSLA 審批小組載入，**主席自動排除在審閱名單外** | Approve / Neutral / Return；Return 要填寫意見 |
 | VPSLA Chairperson | 審批 | 所選小組的主席 | 成員表態期間唯讀；進入主席環節後批准 / 退回 |
-| Activity Application Reviewer／Delegate | 審批（非 NSOA） | 全體 Reviewer / Delegate 為候選人，Delegate 經代理設定解析 | 批准 / 退回 |
-| SAO 管理員、Coordinator | 流程外 | 持有 SAO 管理員或 Coordinator 角色者 | 隨時增減報告審批中的 Checker / Supervisor，以及活動本身的 Supervisor / Checker 名單（§1.11） |
+| Activity Application Reviewer／Delegate | 審批（非 NSOA） | 負責單位涵蓋託管單位所屬學院的 Reviewer / Delegate；無人符合時全體（§1.13） | 批准 / 退回 |
+| SAO 管理員、Coordinator | 流程外 | SAO 管理員；負責單位涵蓋託管單位的 Coordinator（無人符合時全體 Coordinator） | 隨時增減報告審批中的 Checker / Supervisor，以及活動本身的 Supervisor / Checker 名單（§1.11） |
 
 **分派時的系統校驗**：
 
@@ -289,7 +314,7 @@ flowchart TD
 
 ### ① Coordinator 分派
 
-- **誰**：全體 Coordinator（共用同一待辦，先取者處理）。
+- **誰**：負責單位涵蓋主辦組織託管單位的 Coordinator；無人符合時全體 Coordinator（§1.13）。共用同一待辦，先取者處理。
 - **動作**：
   - **分派** — 指定 Checker（可多人；以往已有 Checker 處理時不可留空），並確認或調整 Supervisors 名單。
   - **退回** — 唯一去向是 Group Leader，流程結束、報告轉「已退回」。
@@ -311,7 +336,7 @@ flowchart TD
 
 ### ④ 非 NSOA：Reviewer 審批
 
-- **誰**：全體 Activity Application Reviewer／Delegate。
+- **誰**：負責單位涵蓋託管單位所屬學院的 Activity Application Reviewer／Delegate；無人符合時全體（§1.13）。
 - **動作**：批准（流程結束、報告轉「已批准」）／ 退回（重跑 Supervisor 推薦輪次）。
 
 ### ⑤ NSOA：VPSLA 選組傳閱
