@@ -554,7 +554,8 @@ flowchart TD
     VPS -->|"退回"| SUB
     VPS --> VPM["VPSLA Members 表態<br/>Approve / Neutral / Return<br/>Chairperson 可唯讀查看"]
     VPM -->|"全員表態或截止"| VPC["VPSLA Secretary 共識"]
-    VPC -->|"退回"| SUB
+    VPC -->|"退回 Supervisors"| SUB
+    VPC -->|"退回 VPSLA Members<br/>重新選組、重新表態"| VPS
     VPC -->|"確認共識"| CH["VPSLA Chairperson"]
     CH -->|"批准"| OK
     CH -->|"退回"| VPC
@@ -563,7 +564,7 @@ flowchart TD
 
 !!! note "退回的兩種去向"
     - **退回學生**（畫面選項「Group Leaders」）：本輪審批結束，報告轉「Returned」，OC 修改後**必須重新發起聯署、全體 OC 重新簽署**。
-    - **退回前一環節**（Supervisor 退回 Checker；Reviewer、VPSLA Secretary 退回重跑推薦；Chairperson 退回 Secretary）：審批仍在進行，報告維持「Submitted」，OC 不需要做任何事。
+    - **退回前一環節**（Supervisor 退回 Checker；Reviewer、VPSLA Secretary 退回重跑推薦；VPSLA Secretary 退回成員重新審閱；Chairperson 退回 Secretary）：審批仍在進行，報告維持「Submitted」，OC 不需要做任何事。
     - 不設「退回 Coordinator」：分派人選有問題時，由 Coordinator 重新分派 Checker / Supervisor。
 
     **所有退回都必須填寫意見**，未填寫時退回按鈕不可按。
@@ -662,7 +663,11 @@ NSOA 活動在全體 Supervisor 推薦後，改由 VPSLA 審批：
     - Return 只是一票意見，**不會立即退回報告**，由 Secretary 看結果後決定。
     - 截止排程關閉投票後，未表態的成員計為「**Neutral**（截止未表態）」。請在設定時間前提交，不要把排程尚未關閉視為延期。
     - 同一期間，所選小組的 **Chairperson** 收到「Activity Report Under VPSLA Review」通知，可**唯讀**查看報告及本輪表態，不參與投票。
-3. **VPSLA Secretary 共識**：全員表態或截止後，Secretary 看表態統計，選擇**確認共識**送交 Chairperson，或退回（重做檢查與推薦）。
+    - **更換成員**：成員遲遲未表態時，Secretary 在「已辦」中打開自己的選組任務，於「VPSLA Member Votes」表中對尚未表態的成員按 **Replace**，選擇另一位 VPSLA 成員並填寫原因。任務即轉交新成員（新成員收到待辦通知），表上會列出更換記錄（原成員 → 新成員、操作人、時間、原因）。已表態的成員不能更換。
+3. **VPSLA Secretary 共識**：全員表態或截止後，Secretary 看表態統計，選擇**確認共識**送交 Chairperson，或 **Return** 並選擇去向（**Return To**）：
+    - **VPSLA Members (review again)**：回到選組步驟重新傳閱。畫面預先選好上一輪的小組（可改選其他小組），須設定新的投票截止時間；成員重新表態，上一輪的意見留在審批記錄中，但不再計算。
+    - **Supervisors**：退回重做檢查與推薦（原有做法）。
+    - 2026-12 更新前已開始的審批沿用舊流程，只能退回 Supervisors，畫面不會顯示去向選項。
 4. **VPSLA Chairperson 審批**：批准即結案；退回則回到 Secretary 共識環節。
 
 ### 5.8 退回與重新提交
@@ -903,6 +908,8 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 2. 各 Member 選 Approve / Neutral / Return；同時以 Chairperson 登入，驗證收到唯讀通知、可查看報告與表態。
 3. 讓一位 Member 不表態直到截止時間，驗證其被計為 Neutral（截止未表態）。
 4. Secretary 確認共識 → Chairperson **Approve** → 報告 Approved。
+5. 重新審閱：在共識環節選 **Return → VPSLA Members (review again)**，驗證回到選組步驟、預選上一輪小組；改選或沿用小組並設定新截止時間後，成員重新表態，審批記錄仍顯示上一輪意見。
+6. 更換成員：成員表態期間，Secretary 從已辦打開選組任務，對未表態成員按 **Replace**，驗證新成員收到待辦、表上列出更換記錄。
 
 ### 8.5 旁支 — 退回與重新提交
 

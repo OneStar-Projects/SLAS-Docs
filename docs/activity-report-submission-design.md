@@ -93,7 +93,7 @@
 | Supervisor | Checker（本輪有 Checker 時才可選）/ Group Leader | 回 Checker 檢查，之後重開一輪 Supervisor 推薦 / 流程結束 | 已提交 / 已退回 |
 | Activity Application Reviewer | 無選項 | 重跑 Supervisor 推薦輪次 | 已提交 |
 | VPSLA Secretary（選組） | 無選項 | 重跑 Supervisor 推薦輪次 | 已提交 |
-| VPSLA Secretary（共識） | 無選項 | 重跑 Supervisor 推薦輪次 | 已提交 |
+| VPSLA Secretary（共識） | VPSLA Members（重新審閱）/ Supervisor | 回選組環節重新傳閱 / 重跑 Supervisor 推薦輪次 | 已提交 |
 | VPSLA Chairperson | 無選項 | 回 VPSLA Secretary 共識環節 | 已提交 |
 | VPSLA Members | 可投 Return（不是流程退回） | 由 Secretary 彙總後決定 | 已提交 |
 
@@ -102,11 +102,13 @@
 三個要點：
 
 1. **只有「退回 Group Leader」會結束整個審批流程**並把報告轉為「已退回」；其餘退回都在同一輪審批之內流轉，報告維持「已提交」，Group Leader 不需要也不能介入。
-2. **審批後段（Reviewer / VPSLA 選組 / VPSLA 共識）的退回一律回到 Supervisor 推薦環節**，而不是退回 Group Leader。重跑時如果 Checker 已完成檢查，不會再次拉起 Checker 任務，只重建 Supervisor 會簽。
+2. **審批後段（Reviewer / VPSLA 選組）的退回一律回到 Supervisor 推薦環節**，而不是退回 Group Leader；VPSLA 共識環節的退回可選 Supervisor 或 VPSLA Members（見第 7 點）。重跑時如果 Checker 已完成檢查，不會再次拉起 Checker 任務，只重建 Supervisor 會簽。
 3. **Supervisor 可選 Checker 或 Group Leader**（2026-12 客戶決定）。本輪沒有 Checker 時只能退回 Group Leader；任何一位 Supervisor 確認退回即時生效，由其選擇的去向決定路由，其他尚未處理的 Supervisor 任務不再繼續。
 4. **退回 Checker**：本輪指定的**全部 Checker** 都會再收到檢查待辦，任何一位處理即可。Checker 只能「確認檢查完成」（交回 Supervisors，重開一輪推薦，上一輪的推薦不沿用）或「退回 Group Leader」；Checker 不能修改報告內容。
 5. **不再設「退回 Coordinator」**：Coordinator 改以重新分派 Checker / Supervisor 處理人選問題。舊版流程中已在運行的審批同樣只提供上述去向。
 6. **退回 Group Leader 之後**：報告上 OC 名單內的全體 OC 須重新簽署；重新提交後，若有 Checker，Checker 須**重新檢查**，不沿用上一輪的檢查結論。
+7. **VPSLA 重新審閱**（2026-12 客戶決定）：Secretary 在共識環節退回時須選去向。選「VPSLA Members」會回到選組環節，**預先選好上一輪的小組**（Secretary 可改選 Secretary 面板中設定的其他小組），須重新設定截止時間；成員重新表態，上一輪的意見保留在審批記錄中但不再計算。選「Supervisor」維持原有做法。只有 2026-12 之後版本的流程提供重新審閱；之前已在運行的舊版流程，共識環節只能退回 Supervisor。主席的唯讀查看不變（選組後才可查看）。
+8. **更換未回應的成員**：成員審閱期間，VPSLA Secretary 可在報告的唯讀頁（從已辦的選組任務打開）把**尚未表態**成員的審閱任務轉交另一位 VPSLA 成員（任一啟用小組中的 MEMBER，且不在本輪名單內、不是主席），須填原因。此操作不經流程，記入 BPM 審核日誌（操作人、時間、原成員、新成員、原因），並在頁面上列出；新成員收到一般待辦通知，統計表改由新成員佔位。
 
 ### 1.6 Checker 與 Supervisor 的並行門控
 
@@ -217,7 +219,8 @@ flowchart TD
     VPS -- 退回 --> SUB
     VPS --> LOAD[載入小組成員<br/>主席可唯讀、不投票] --> VPM[VPSLA Members 審閱<br/>Approve / Neutral / Return；未投票逾期作 Neutral]
     VPM --> VPC[VPSLA Secretary 共識確認]
-    VPC -- 退回 --> SUB
+    VPC -- 退回 Supervisor --> SUB
+    VPC -- 退回 VPSLA Members<br/>預選上一輪小組、重設截止、重新表態 --> VPS
     VPC -- 有共識 --> CH[VPSLA Chairperson 審批]
     CH -- 批准 --> OK
     CH -- 退回 Secretary --> VPC
@@ -263,12 +266,13 @@ flowchart TD
 
 - **誰**：所選小組的成員（**主席不列入審閱名單**），多人並行。
 - **動作**：Approve／Neutral／Return；Return 須寫意見，並不直接退回流程。
+- **更換成員**：審閱期間 Secretary 可把尚未表態成員的任務轉交另一位 VPSLA 成員（須填原因，記入審核日誌）。
 - **截止**：截止排程關閉投票時，未投票者按 Neutral 結算，交 Secretary 確認共識。現行提交動作未另外按時間拒絕；排程尚未關閉時，不保證逾時提交會被阻止。Chairperson 同期可唯讀查看，不參與投票。
 
 ### ⑦ NSOA：VPSLA 共識確認
 
 - **誰**：全體 VPSLA Secretary。
-- **動作**：確認有共識（送交主席）／ 退回（重跑 Supervisor 推薦輪次）。
+- **動作**：確認有共識（送交主席）／ 退回，須選去向：VPSLA Members（回 ⑤ 重新選組傳閱，預選上一輪小組，上一輪意見不計）或 Supervisor（重跑 Supervisor 推薦輪次）。舊版流程只有 Supervisor 一項。
 
 ### ⑧ NSOA：VPSLA Chairperson 審批
 
@@ -298,7 +302,7 @@ flowchart TD
 | 全員簽署完成、流程啟動 | Group Leader + Coordinator |
 | 各審批環節到達 | 對應角色（**Checker 與 Supervisors 同時**收到） |
 | 退回 Group Leader（流程結束） | 報告 OC 名單上的全體 OC、提交人，以及曾在本次審批中處理過任務的所有職員（退回者本人除外）（「活動報告已退回」） |
-| 退回前一環節（Supervisor 退回 Checker、Reviewer / VPSLA Secretary 退回 Supervisor、Chairperson 退回 Secretary） | 曾在本次審批中處理過任務的所有人（提交人及退回者本人除外）（「活動報告已退回至前一步驟」，列明退回人、退回至的環節及原因）；被退回的環節另收一般待辦通知 |
+| 退回前一環節（Supervisor 退回 Checker、Reviewer / VPSLA Secretary 退回 Supervisor、Secretary 退回 VPSLA Members 重新審閱、Chairperson 退回 Secretary） | 曾在本次審批中處理過任務的所有人（提交人及退回者本人除外）（「活動報告已退回至前一步驟」，列明退回人、退回至的環節及原因）；被退回的環節另收一般待辦通知 |
 | 審批通過 | Group Leader + 全體 OC |
 | VPSLA 表態截止 | 未投票者以 Neutral 結算，流程進入 Secretary 共識確認；不是單純催辦 |
 | Group Leader 開啟報告修訂輪 | 全體 OC，另加首次分派的 Checker 與 Supervisors（「活動報告需要修訂」） |
@@ -335,7 +339,7 @@ flowchart TD
 ### 8.1 範圍外（明確不做）
 
 - **PDF 匯出**（需求第 12 條）：長期需求，本期不實作。
-- **VPSLA 環節的 AI 摘要與多輪共識循環**：活動發布審批有，報告流程需求未要求，結構預留可後加。
+- **VPSLA 環節的 AI 摘要**：活動發布審批有，報告流程需求未要求，結構預留可後加。（多輪成員審閱已於 2026-12 加入，見 §1.5 第 7 點。）
 
 ### 8.2 待需求方確認
 
