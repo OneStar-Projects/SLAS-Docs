@@ -484,7 +484,7 @@ OC、建立人及 Group Leader 都可以編輯同一份報告，但請**輪流�
 - 報告頁標題下顯示「**Last edited by X at HH:mm**」（最後由誰、何時儲存）。開始修改前請先留意，必要時與同學協調。
 - 如你打開報告之後有人儲存了報告，你按 **Save Draft** 時會看到「**This report was changed by someone else**」對話框：你未儲存的文字與最新版本並排顯示。
 
-![多人編輯衝突對話框](images/activity-report/r40-edit-conflict-dialog.png)
+![多人編輯衝突對話框](images/activity-report/r42-edit-conflict-dialog.png)
 
 **處理步驟：**
 
