@@ -230,16 +230,20 @@
 
 1. **託管單位**：學生組織的 `STUDENT_GROUP.DEPT_ID`。註冊或匯入組織時，由學院代碼（`FACULTY_PREFIX`）、部門代碼（`DEPT_PREFIX`）或 SAO 小組代碼（`SAO_TEAM_PREFIX`）決定：有 SAO 小組取 SAO 之下該小組的單位，否則取部門，否則取學院；顯示名稱另存於 `ORGANISING_UNIT_CUSTODIAN_EN / TC / SC`。組織未有託管單位時，改用活動申請時記下的 `ACTIVITY.DEPT_ID`（同樣抄自主辦組織）。
 2. **部門樹**：`SYSTEM_DEPT`，以 `PARENT_ID` 連接上下級；根節點為 EdUHK。**所屬學院**即託管單位在根節點之下的那一層（學院、學系以外的單位如 SAO、各中心亦在此層）；託管單位本身在此層時即為其本身。例：SAO 小組 HMS 的單位 → 所屬學院為 SAO。
-3. **負責單位**：用戶每個角色各自的數據範圍 `SYSTEM_USER_ROLE.SCOPE`（部門編號的 JSON 陣列，RM-266）。Coordinator、Activity Application Reviewer、Delegate 三個角色均為「自定義數據範圍」角色。所選單位**包括其所有下級單位**；系統**不會**自動加入用戶本人所屬的部門。選了 EdUHK（根節點）即涵蓋所有單位。
+3. **負責單位**：用戶每個角色各自的數據範圍 `SYSTEM_USER_ROLE.SCOPE`（部門編號的 JSON 陣列，RM-266），由 SAO 於「管理中心 → 協調員及審核員負責單位」（Management Centre → Coordinator and Reviewer Units）維護（見下文）。Coordinator、Activity Application Reviewer、Delegate 三個角色均為「自定義數據範圍」角色。所選單位**包括其所有下級單位**；系統**不會**自動加入用戶本人所屬的部門。選了 EdUHK（根節點）即涵蓋所有單位。
 4. **無人符合時退回全體**：沒有任何人的負責單位涵蓋該單位（包括所有人均未設定負責單位），候選人即為該角色的全體人員，與以往相同。過渡期如由 SAO 同事以 Coordinator 身分處理所有單位，只需把其負責單位設為 EdUHK；他們便與該單位的 Coordinator 一同收到待辦。
 5. **計算時點**：Coordinator 待辦在流程啟動時、Reviewer 待辦在該環節開始時，按當時的設定計算候選人；之後修改負責單位不會改動已建立的待辦。其後才獲授角色的人，只在同一規則下符合時才加入已開啟的待辦。
 6. **適用範圍**：本規則適用於活動報告審批（`activity_report_approval` 第 8 版起；第 7 版或以前已啟動的報告維持原有的全體候選）。活動申請（`activity_publish`）不受影響，仍沿用其原有做法：待辦按 `ACTIVITY.DEPT_ID` 過濾，已設負責單位而不涵蓋該單位者看不到待辦。
 
-**如何設定 Coordinator 的負責單位**
+**如何設定負責單位（SAO）**
 
-1. 以系統管理員（System Admin (OCIO) 或 SuperAdmin）登入，進入「User Management → User Accounts」，以用戶名搜尋該同事，按該行 Operation 欄的「Assign Role」圖示（第二個圖示）。（SAO 管理員角色目前沒有此頁的權限；SAO 需要調整時，請通知系統管理員，或由客戶決定是否把此頁開放給 SAO 管理員。）
-2. 對話框的 Role Management 已勾選 Coordinator 時，下方顯示「Role [Coordinator] can view department data scope」部門樹；選取其負責的單位（可多選，選上級即包括所有下級；選 EdUHK 即全部單位）。
-3. 按 Confirm 即生效，之後開始的 Coordinator / Reviewer 環節按新設定分派。Activity Application Reviewer / Delegate 的負責學院以同一方法設定。
+SAO 管理員（及 SuperAdmin）在「管理中心 → 協調員及審核員負責單位」（Management Centre → Coordinator and Reviewer Units）維護負責單位，無須進入 User Management。
+
+1. **協調員**／**活動審核員**頁籤：列出持有 Coordinator，或 Activity Application Reviewer／Delegate 角色的人（姓名及職員編號），負責單位以標籤顯示，滑鼠停留可見完整部門路徑；可按姓名或職員編號搜尋。未設定的顯示「未設定」。
+2. 按該行「編輯」，在部門樹勾選負責單位（可多選，可搜尋；選上級即包括所有下級；選 EdUHK 即全部單位），按「儲存」即生效：之後開始的 Coordinator／Reviewer 環節、以及該用戶的活動清單數據範圍，即時按新設定計算。至少要選一個單位。
+3. **單位覆蓋**頁籤：列出學生組織實際使用的託管單位（按所屬學院分組，連同學院本身）及各組織數，並顯示涵蓋每個單位的 Coordinator（按單位，包括經上級單位繼承）及 Reviewer／Delegate（按所屬學院）。無人涵蓋的顯示「全體協調員」／「全體活動審核員」（黃色），即該單位的待辦會發給該角色全體；可切換「只看無人負責」。
+4. 此頁只改負責單位，不會授予或移除角色；伺服器只接受上述三個角色，其他角色一律拒絕。授予或移除角色仍由系統管理員於「User Management → User Accounts → Assign Role」處理（該頁亦可修改負責單位）。
+5. 每次修改都記入系統操作日誌（類型「SYSTEM Reviewer Units」，記錄修改前後的單位）。
 
 ---
 

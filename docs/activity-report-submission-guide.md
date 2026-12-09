@@ -609,7 +609,7 @@ flowchart TD
 
 ### 5.3 Coordinator 分派
 
-待辦只發給負責單位涵蓋主辦組織託管單位的 Coordinator；沒有人負責該單位時，全體 Coordinator 都會收到。負責單位由系統管理員於「User Management → User Accounts → Assign Role」設定，詳見設計文件 §1.13。
+待辦只發給負責單位涵蓋主辦組織託管單位的 Coordinator；沒有人負責該單位時，全體 Coordinator 都會收到。負責單位由 SAO 於「管理中心 → 協調員及審核員負責單位」（Management Centre → Coordinator and Reviewer Units）設定，詳見設計文件 §1.13。
 
 操作區有 **Assign and Submit** 與 **Return** 兩個選項。
 
