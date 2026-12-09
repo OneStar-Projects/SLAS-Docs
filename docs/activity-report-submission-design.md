@@ -1,8 +1,8 @@
 # 活動報告提交與審批流程
 
 > 本文檔描述 SLAS 系統中「活動報告」（活動結束後的總結報告）提交與審批的完整業務流程，覆蓋 NSOA 與非 NSOA 兩種場景。
-> 內容以 **2026-10 的實際運作狀況（as-built）** 為準，與 2026-07 的初版設計稿及 2026-09 需求批註有出入之處已直接改寫，不另註記；2026-09 需求批註的落實情況見 §8.4。
-> **核對基線：SLAS p2（UI `b7761b00`／PRO `239b7d41`）。** 本文說明程式行為，並非上線或 UAT 記錄。操作步驟見[操作指引](activity-report-submission-guide.md)。
+> 內容以 **2026-12-09 的實際運作狀況（as-built）** 為準，已納入 2026-12-02 客戶意見及 2026-12-08 客戶答覆的全部調整（步驟名稱、退回去向、VPSLA 重新審閱、多人編輯、流程外調整人選、按屆別的檢視權限、按託管單位分派）；與 2026-07 初版設計稿及 2026-09 需求批註有出入之處已直接改寫，不另註記；2026-09 需求批註的落實情況見 §8.4。
+> **核對基線：SLAS p2（UI `7d873724`／PRO `0d9a81d6`）。** 本文說明程式行為，並非上線或 UAT 記錄。操作步驟見[操作指引](activity-report-submission-guide.md)。
 > 文中角色稱呼一律採用系統角色的正式名稱（見 [roles-menus-permissions-matrix.md](roles-menus-permissions-matrix.md)）。
 > 步驟化的操作指引見 [activity-report-submission-guide.md](activity-report-submission-guide.md)。
 
@@ -99,13 +99,13 @@
 
 所有「退回」都**必須填寫審批意見**：意見欄在可退回時標示為必填，未填寫時退回按鈕不可按；繞過畫面直接送出同樣會被系統拒絕。
 
-三個要點：
+要點：
 
 1. **只有「退回 Group Leader」會結束整個審批流程**並把報告轉為「已退回」；其餘退回都在同一輪審批之內流轉，報告維持「已提交」，Group Leader 不需要也不能介入。
 2. **審批後段（Reviewer / VPSLA 選組）的退回一律回到 Supervisor 推薦環節**，而不是退回 Group Leader；VPSLA 共識環節的退回可選 Supervisor 或 VPSLA Members（見第 7 點）。重跑時如果 Checker 已完成檢查，不會再次拉起 Checker 任務，只重建 Supervisor 會簽。
 3. **Supervisor 可選 Checker 或 Group Leader**（2026-12 客戶決定）。本輪沒有 Checker 時只能退回 Group Leader；任何一位 Supervisor 確認退回即時生效，由其選擇的去向決定路由，其他尚未處理的 Supervisor 任務不再繼續。
 4. **退回 Checker**：本輪指定的**全部 Checker** 都會再收到檢查待辦，任何一位處理即可。Checker 只能「確認檢查完成」（交回 Supervisors，重開一輪推薦，上一輪的推薦不沿用）或「退回 Group Leader」；Checker 不能修改報告內容。
-5. **不再設「退回 Coordinator」**：Coordinator 改以重新分派 Checker / Supervisor 處理人選問題。舊版流程中已在運行的審批同樣只提供上述去向。
+5. **不再設「退回 Coordinator」**：人選有問題時，由 SAO 管理員或 Coordinator 在流程外增減 Checker / Supervisor（§1.11），不必退回。舊版流程中已在運行的審批同樣只提供上述去向。Coordinator 本身在分派環節仍可退回 Group Leader（見上表）。
 6. **退回 Group Leader 之後**：報告上 OC 名單內的全體 OC 須重新簽署；重新提交後，若有 Checker，Checker 須**重新檢查**，不沿用上一輪的檢查結論。
 7. **VPSLA 重新審閱**（2026-12 客戶決定）：Secretary 在共識環節退回時須選去向。選「VPSLA Members」會回到選組環節，**預先選好上一輪的小組**（Secretary 可改選 Secretary 面板中設定的其他小組），須重新設定截止時間；成員重新表態，上一輪的意見保留在審批記錄中但不再計算。選「Supervisor」維持原有做法。只有 2026-12 之後版本的流程提供重新審閱；之前已在運行的舊版流程，共識環節只能退回 Supervisor。主席的唯讀查看不變（選組後才可查看）。
 8. **更換未回應的成員**：成員審閱期間，VPSLA Secretary 可在報告的唯讀頁（從已辦的選組任務打開）把**尚未表態**成員的審閱任務轉交另一位 VPSLA 成員（任一啟用小組中的 MEMBER，且不在本輪名單內、不是主席），須填原因。此操作不經流程，記入 BPM 審核日誌（操作人、時間、原成員、新成員、原因），並在頁面上列出；新成員收到一般待辦通知，統計表改由新成員佔位。
@@ -135,7 +135,7 @@
 
 > 按 2026-11-19 客戶意見調整（2026-11-26 上線）：出席記錄的更正不再經獨立的「出席記錄變更」審批，改為隨活動報告一併審批。
 
-活動出席名單在每個活動日**定稿**後成為正式名單。之後的更正由活動建立人 / OC 在報告第四部分的「出席」直接修改（見 [activity-attendance-guide.md](activity-attendance-guide.md) §4.6），更正隨報告提交、隨報告審批，**報告獲批准時才寫入正式名單**。能否更正取決於報告當時的狀態：
+活動出席名單在每個活動日**確認**後成為正式名單（OC 於活動當日按「確認記錄」，或當日 23:59 由系統自動確認；見 [activity-attendance-guide.md](activity-attendance-guide.md) §4.3）。之後的更正由活動建立人 / OC 在報告第四部分的「出席」直接修改（見 [activity-attendance-guide.md](activity-attendance-guide.md) §4.6），更正隨報告提交、隨報告審批，**報告獲批准時才寫入正式名單**。能否更正取決於報告當時的狀態：
 
 | 報告狀態 | 能否更正出席記錄 | 報告狀態變化 |
 |:--|:--|:--|
@@ -249,7 +249,7 @@
 
 | 角色 | 流程環節 | 指派方式 | 可做的動作 |
 |:--|:--|:--|:--|
-| Group Leader | 流程外 | 活動建立人、活動 OC 成員，或活動所屬學生組織的組長（見 §1.2 門檻 3） | 建立 / 編輯報告、發起與撤回共簽 |
+| Group Leader | 流程外 | 活動建立人、活動 OC 成員，或主辦組織在活動所屬屆別的 ExCo（見 §1.2 門檻 3、§1.12） | 建立 / 編輯報告、發起與撤回共簽 |
 | OC 成員 | 流程外 | 活動成員中角色屬於 OC 者 | 簽署；末簽觸發流程啟動 |
 | Coordinator | 分派 | 負責單位涵蓋主辦組織託管單位的 Coordinator；無人符合時全體 Coordinator（§1.13） | 分派 / 退回 |
 | Activity Application Checker | 檢查 | Coordinator 可指定多人 | 檢查通過 / 退回 Group Leader |
@@ -374,7 +374,7 @@ flowchart TD
 
 ## 5. 通知設計
 
-待辦與通知中的環節名稱，按 2026-09 需求批註統一改稱 **Activity Report**（不再使用 Post-event Evaluation Report），並提供三語翻譯：Role Assignment / Activity Report Submission Check / Activity Report Submission Recommendation / VPSLA Selection and Circulation Check / Activity Report Review / VPSLA Consensus Check / Activity Report Approval（繁體依次為：角色分配、活動報告提交檢查、活動報告提交推薦、VPSLA 選組及傳閱檢查、活動報告審閱、VPSLA 共識檢查、活動報告審批）。
+待辦與通知中的環節名稱，按 2026-09 需求批註統一改稱 **Activity Report**（不再使用 Post-event Evaluation Report），並於 2026-12 按客戶提供的名稱改寫，提供三語翻譯：Coordinator Assigns Report / Checker Reviews Report / Supervisor Reviews Report / Activity Reviewer Decision / VPSLA Secretary Selects Group / VPSLA Member Reviews Report / VPSLA Secretary Checks Consensus / VPSLA Chairperson Decision（繁體依次為：協調員分派報告、審查員審核報告、活動指導審核報告、活動審核員決策、活動審核組秘書選擇小組、活動審核組成員審閱報告、活動審核組秘書檢查共識、活動審核組主席決策）。新名稱只影響顯示，不改變流程。
 
 > 需求文檔的第一個步驟名 **Post-event Evaluation Report Submission**（現稱 Activity Report Submission）對應流程的起點（共簽完成觸發），不是待辦任務，因此不會出現在待辦列表中，也未納入上述任務名翻譯。
 
@@ -401,7 +401,7 @@ flowchart TD
 
 | 需求條目 | 落實方式 |
 |:--|:--|
-| 1 Group Leader 代表提交 | 建立 / 編輯 / 發起共簽三處均校驗操作者為活動所屬學生組織的組長、活動建立人或活動 OC 成員（§1.2 門檻 3） |
+| 1 Group Leader 代表提交 | 建立 / 編輯 / 發起共簽三處均校驗操作者為主辦組織在活動所屬屆別的 ExCo、活動建立人或活動 OC 成員（§1.2 門檻 3、§1.12） |
 | 2 全體 OC 共簽 | 分輪次的共簽快照，末簽即時啟動流程，不會出現「簽完但流程沒起」的中間態（§1.2、§1.7） |
 | 3 Coordinator 角色分派 | §4① |
 | 4 Checker 可選 | 未指定 Checker 時不建立該任務，門控直接放行（§1.6） |
@@ -433,7 +433,7 @@ flowchart TD
 - **NSOA 端到端待在目標環境重驗**：至少覆蓋選組、三種意見、截止結算、主席唯讀與最終決定，以及各條內部退回。
 - **VPSLA 投票歷史**：中立和退回分別以 RESERVE、RETURN 記錄，不能當成批准。
 - **Coordinator 的退回只有一個去向**（Group Leader），介面不提供其他選項。
-- **出席依據來自定稿名單**：報告「出席」一節只採用已定稿活動日的正式名單；若所有活動日都未定稿，改以舊有方式（簽到記錄、已批准報名與嘉賓）組成，該輪的出席依據在系統內記為無法核實。請在發起共簽前先定稿所有活動日。
+- **出席依據來自已確認的名單**：報告「出席」一節只採用已確認活動日的正式名單。活動日於當日由 OC 確認或 23:59 由系統自動確認，因此活動結束後一般已全部確認；如排程曾暫停而仍有未確認的活動日，該日不會計入；若所有活動日都未確認，改以舊有方式（簽到記錄、已批准報名與嘉賓）組成，該輪的出席依據在系統內記為無法核實。
 
 ### 8.4 2026-09 需求批註的落實情況
 

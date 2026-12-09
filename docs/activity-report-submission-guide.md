@@ -2,7 +2,7 @@
 
 > 本手冊面向**活動 OC（籌委會）**、**各審批角色**與 **SAO 管理員**，涵蓋活動總結報告的完整操作：參與者問卷 → 報告起草 → OC 聯署 → 審批 → ELAT 同步。讀完本手冊，使用者應可**不依賴開發人員陪同**完成整個流程。
 >
-> 本文以 **2026-12-05 核對的 p2 源碼**為準；正式環境的操作入口以實際部署版本為準。截圖取自測試環境，畫面語言為英文；截圖中的活動、帳號與問卷名稱（如「6号-导入」、「S2-FIXTURE」）是測試資料，正式環境以實際名稱為準。
+> 本文以 **2026-12-09 核對的 p2 源碼**為準（已納入 2026-12-08 客戶答覆的全部調整）；正式環境的操作入口以實際部署版本為準。截圖取自測試環境，畫面語言為英文；截圖中的活動、帳號與問卷名稱（如「6号-导入」、「S2-FIXTURE」）是測試資料，正式環境以實際名稱為準。
 >
 > 設計層面的環節條件與需求對應見 [activity-report-submission-design.md](activity-report-submission-design.md)；角色稱呼以系統角色的正式名稱為準（見 [roles-menus-permissions-matrix.md](roles-menus-permissions-matrix.md)）。
 
@@ -44,6 +44,7 @@
     - [5.8 退回與重新提交](#58-退回與重新提交)
     - [5.9 審批結果與通知](#59-審批結果與通知)
     - [5.10 出席修訂與報告修訂輪](#510-出席修訂與報告修訂輪)
+    - [5.11 審批期間調整 Checker 與 Supervisor](#511-審批期間調整-checker-與-supervisor)
 6. [ELAT 同步](#6-elat-同步)
     - [6.1 哪些活動會同步](#61-哪些活動會同步)
     - [6.2 Supervisor 填寫 ELAT 資料](#62-supervisor-填寫-elat-資料)
@@ -89,16 +90,17 @@ flowchart TD
 
 | 角色 | 可做的事 |
 |:--|:--|
-| 活動 OC（含活動建立人、所屬學生組織 Group Leader） | 起草及修改報告、發起及撤回聯署、簽署；查看問卷即時統計 |
+| 活動 OC（含活動建立人、主辦組織在活動所屬屆別的 ExCo，即 Group Leaders） | 起草及修改報告、發起及撤回聯署、簽署；查看問卷即時統計 |
+| 協辦單位同屆 ExCo、主辦組織其後各屆 ExCo | 唯讀查看報告（見 [3.1](#31-誰可以起草)） |
 | 活動參與者（曾簽到者） | 匿名填寫問卷，每人一次 |
-| Coordinator | 分派 Checker 與 Supervisors，或退回學生（只收到負責單位涵蓋主辦組織託管單位的報告；無人負責該單位時全體 Coordinator 收到） |
+| Coordinator | 分派 Checker 與 Supervisors，或退回學生（只收到負責單位涵蓋主辦組織託管單位的報告；無人負責該單位時全體 Coordinator 收到）；審批期間在流程外增減 Checker / Supervisor（[5.11](#511-審批期間調整-checker-與-supervisor)） |
 | Activity Application Checker | 檢查通過，或退回學生 |
 | Supervisor | 推薦，或退回 Checker（本輪有 Checker 時）/ 學生；修訂問卷 AI 總結；填寫 ELAT 資料 |
 | Activity Application Reviewer／Delegate | 批准或退回（非 NSOA；按託管單位所屬學院分派，無人負責時全體收到） |
 | VPSLA Secretary | 選擇傳閱小組及投票截止時間；看投票結果後確認共識或退回（NSOA） |
 | VPSLA Members | 表態：Approve / Neutral / Return（NSOA） |
 | VPSLA Chairperson | 成員表態期間可唯讀查看報告；最終批准或退回（NSOA） |
-| SAO 管理員 | 設定問卷發送時間及範本；轉移報告起草權；管理 ELAT 同步 |
+| SAO 管理員 | 設定問卷發送時間及範本；轉移報告起草權；審批期間增減 Checker / Supervisor（[5.11](#511-審批期間調整-checker-與-supervisor)）；管理 ELAT 同步 |
 
 ### 1.3 報告狀態
 
@@ -418,7 +420,7 @@ Action 欄按報告狀態顯示不同按鈕：
 
 **Part 4 — Activity Records（活動記錄）**
 
-- **出席**：按場次分頁籤列出每個**已定稿**場次的名單。出席有誤就在這裏按「修改出席記錄」直接更正，更正隨報告一併審批，報告獲批准時寫入正式名單（見 [5.10](#510-出席修訂與報告修訂輪)）。可另外上傳出席附件。
+- **出席**：按場次分頁籤列出每個**已確認**場次的名單。出席有誤就在這裏按「修改出席記錄」直接更正，更正隨報告一併審批，報告獲批准時寫入正式名單（見 [5.10](#510-出席修訂與報告修訂輪)）。可另外上傳出席附件。
 - **照片 / 影片**：上傳後須勾選「本人確認已就提交的照片 / 短片取得相關人士的同意」，否則無法發起聯署。
 - **Participant Survey**：問卷結果，見 [3.4](#34-報告中的問卷結果)。
 
@@ -430,8 +432,8 @@ Action 欄按報告狀態顯示不同按鈕：
 
 ![Part 5 聲明與聯署](images/activity-report/r07-report-part5.png)
 
-!!! tip "請先定稿出席記錄再發起聯署"
-    報告只採用**已定稿**活動日的正式出席名單；尚未定稿的活動日不會計入。所有活動日都未定稿時，系統改以簽到記錄、已批准報名及嘉賓組成出席名單。
+!!! tip "出席記錄須先確認"
+    報告只採用**已確認**活動日的正式出席名單。活動日由 OC 於當日按「確認記錄」，或於當日 23:59 由系統自動確認，因此活動結束後一般已全部確認。尚未確認的活動日不會計入；所有活動日都未確認時，系統改以簽到記錄、已批准報名及嘉賓組成出席名單。
 
 ### 3.4 報告中的問卷結果
 
@@ -589,7 +591,7 @@ flowchart TD
 !!! note "退回的兩種去向"
     - **退回學生**（畫面選項「Group Leaders」）：本輪審批結束，報告轉「Returned」，OC 修改後**必須重新發起聯署、全體 OC 重新簽署**。
     - **退回前一環節**（Supervisor 退回 Checker；Reviewer、VPSLA Secretary 退回重跑推薦；VPSLA Secretary 退回成員重新審閱；Chairperson 退回 Secretary）：審批仍在進行，報告維持「Submitted」，OC 不需要做任何事。
-    - 不設「退回 Coordinator」：分派人選有問題時，由 Coordinator 重新分派 Checker / Supervisor。
+    - 不設「退回 Coordinator」：分派人選有問題時，由 SAO 管理員或 Coordinator 在流程外增減 Checker / Supervisor（[5.11](#511-審批期間調整-checker-與-supervisor)），不必退回。
 
     **所有退回都必須填寫意見**，未填寫時退回按鈕不可按。
 
@@ -600,6 +602,8 @@ flowchart TD
 ![待辦列表](images/activity-report/r25-coordinator-todo-list.png)
 
 **步驟 2**：審批頁上方是報告全文（唯讀），下方是審批記錄及「**Action**」操作區。操作區按當前任務顯示不同按鈕。
+
+待辦的步驟名稱依次為：**Coordinator Assigns Report**（協調員分派報告）、**Checker Reviews Report**（審查員審核報告）、**Supervisor Reviews Report**（活動指導審核報告）、**Activity Reviewer Decision**（活動審核員決策，非 NSOA）；NSOA 為 **VPSLA Secretary Selects Group**、**VPSLA Member Reviews Report**、**VPSLA Secretary Checks Consensus**、**VPSLA Chairperson Decision**（活動審核組秘書選擇小組、成員審閱報告、秘書檢查共識、主席決策）。
 
 ![報告審批頁](images/activity-report/r26-report-approval-page.png)
 
@@ -724,7 +728,7 @@ OC 修改後點 **Start Endorsement**，報告 OC 名單上的**全體 OC 必須
 !!! note "p2 改為隨報告審批"
     按 2026-11-19 客戶意見，p2 把出席更正改為隨活動報告一併審批。已核對 241 測試部署記錄；正式環境切換日期未確認。舊流程的待審更正不會自動帶入 Part 4，請先請 SAO 核對舊申請和正式名單（見[出席操作指南](activity-attendance-guide.md) §7）。
 
-出席名單定稿後如需更正，由活動建立人 / OC 在報告 **Part 4「出席」**直接修改（見 [activity-attendance-guide.md](activity-attendance-guide.md) §4.6）。更正隨報告聯署、隨報告審批，**報告獲批准時才寫入正式名單**；審批人在 Part 4 看到同一張表，新增、排除與改動過的欄位都有標示。參加者類別唯讀；新增參與者分「報名已核准 / 即場參加 / 嘉賓」三個頁籤，即場參加者標示「未經預先核准」、須填備註，且不同步到 ELAT（§6.3）。
+出席名單確認後如需更正，由活動建立人 / OC 在報告 **Part 4「出席」**直接修改（見 [activity-attendance-guide.md](activity-attendance-guide.md) §4.6）。更正隨報告聯署、隨報告審批，**報告獲批准時才寫入正式名單**；審批人在 Part 4 看到同一張表，新增、排除與改動過的欄位都有標示。參加者類別唯讀；新增參與者分「報名已核准 / 即場參加 / 嘉賓」三個頁籤，即場參加者標示「未經預先核准」、須填備註，且不同步到 ELAT（§6.3）。
 
 | 報告狀態 | 能否更正出席記錄 | OC 要做甚麼 |
 |:--|:--|:--|
@@ -742,6 +746,21 @@ OC 修改後點 **Start Endorsement**，報告 OC 名單上的**全體 OC 必須
 4. 若任何原分派人員已失效（不再持有角色、帳號停用等），改由 Coordinator 重新分派，審批頁說明原因並預填仍有效的人選。
 5. 之後的推薦、審批及退回規則與首次提交相同。待辦類型顯示「活動報告（變更輪）」，審批頁標題旁有「報告修訂」標籤。
 6. 修訂輪獲批准後，出席更正寫入正式名單；適用時再請求同步 ELAT，仍受接收端鎖定狀態限制（[6.7](#67-報告修訂後的重新同步)）。
+
+
+### 5.11 審批期間調整 Checker 與 Supervisor
+
+人員調動時不必退回報告。**SAO 管理員**或 **Coordinator**（只限負責單位涵蓋該活動主辦組織託管單位的人；無人負責時全體 Coordinator）可以：
+
+1. 進入 **Management Centre → View Activity List**，在該活動一行按 **Supervisors and Checkers**（活動指導及審查員）。
+2. 對話框上半部是**審批中的活動報告**：新增或移除 Checker / Supervisor，填寫原因後保存。
+    - 新增的人：本輪對應步驟正在進行時即時收到待辦；否則由下一輪開始參與。
+    - 移除的人：未完成的待辦即時取消；已處理過的記錄仍可查看。
+    - 審批中的報告至少保留一位 Supervisor。調整後只剩一位 Supervisor 而該活動有到期未交的事故報告時，系統會提醒，但不阻止調整。
+3. 下半部是**活動本身的 Supervisor / Checker 名單**，決定誰可在「管理出席」手動補簽；與報告審批互不影響。
+4. 每次調整記入對話框下方的變更記錄（操作人、時間、新增 / 移除的人、原因）。
+
+詳細規則見設計文件 §1.11。
 
 ---
 
@@ -901,7 +920,7 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 ### 8.1 準備條件
 
-1. 一個**已獲批准、已結束**、**適用 ELAT** 的活動，各活動日的出席記錄**已定稿**，且有簽到記錄。
+1. 一個**已獲批准、已結束**、**適用 ELAT** 的活動，各活動日的出席記錄**已確認**，且有簽到記錄。
 2. 該活動有 2 位以上有系統帳號的 OC（演示多人聯署）。
 3. 該活動已登記至少 1 位 Supervisor。
 4. Coordinator、Activity Application Checker 帳號各一。
@@ -939,10 +958,10 @@ Supervisor 在**報告的 Supervisor 推薦步驟**填寫審批頁上的「**ELA
 
 ### 8.5 旁支 — 退回與重新提交
 
-1. Checker 選 **Return → Coordinator**：報告維持 Submitted，Coordinator 重新收到分派任務。
-2. Supervisor 選 **Return → Coordinator**：同上。
+1. （有 Checker 時）Supervisor 選 **Return → Checker**：報告維持 Submitted，全部 Checker 再收到檢查待辦；任一 Checker **Confirm Checked** 後重開一輪 Supervisor 推薦。
+2. Checker 選 **Return → Group Leaders**：報告轉 Returned。
 3. Supervisor 選 **Return → Group Leaders**：驗證未填意見時按鈕不可按；提交後報告轉 Returned，頁面頂部顯示退回原因。
-4. OC 修改後重新發起聯署，驗證**全體 OC 須重新簽署**；Coordinator 表單預填原 Checker 且不能留空。
+4. OC 修改後重新發起聯署，驗證**全體 OC 須重新簽署**；Coordinator 表單預填原 Checker 且不能留空；Checker 須重新檢查。
 5. 驗證退回通知同時發給 OC 及此前辦理過任務的審批人。
 
 ### 8.6 旁支 — 轉移起草權
@@ -953,7 +972,7 @@ SAO 在 View Activity List 對一份待聯署的報告執行 **Transfer Report D
 
 前提：報告已 Approved。
 
-1. OC 在「管理出席」對某個已定稿活動日按「開啟報告修訂」並確認。
+1. OC 在「管理出席」對某個已確認的活動日按「開啟報告修訂」並確認。
 2. 驗證：報告轉 Change Requested，列表按鈕為 Revise Report。
 3. 在 Part 4 按「修改出席記錄」更正一名參加者，驗證：改動的欄位以刪除線顯示原值，頁籤標示「已修改」。
 4. OC 重新聯署，驗證：**沒有 Coordinator 任務**，原 Checker 收到標示「報告修訂」的待辦。
@@ -963,13 +982,12 @@ SAO 在 View Activity List 對一份待聯署的報告執行 **Transfer Report D
 
 ## 9. 邊界與已知限制
 
-- **部分規則為暫定方案**：以下規則在客戶確認前先按建議實作，確認後可能調整——
-    - 非 OC 的建立人及 Group Leader 仍保留起草權；SAO 以「轉移起草權」處理起草人失去資格的情況；
-    - Supervisor 可退回 Coordinator 或學生，不能退回 Checker；內容未變的內部退回不強制 Checker 複查；
+- **已按 2026-12-08 客戶答覆定案**：Group Leaders 為主辦組織活動所屬屆別的全體 ExCo；Supervisor 只可退回 Checker（本輪有 Checker 時）或學生，不設退回 Coordinator；退回學生後重新提交時 Checker 須重新檢查；審批期間由 SAO 管理員或 Coordinator 增減 Checker / Supervisor；VPSLA Secretary 可要求成員重新審閱及更換未表態成員；Coordinator / Reviewer 按託管單位分派。
+- **仍按建議實作、未經客戶逐項確認**：
     - 多位 Checker 時第一位處理即生效；Checker / Supervisor 只能選已持有相應角色的人；
-    - Coordinator 只能在分派環節調整人員，審批進行中不能增刪；
     - VPSLA Member 的 Return 只是意見、由 Secretary 決定；截止未表態計為 Neutral；Chairperson 只唯讀查看；
-    - 退回 / 批准通知加上本次審批中實際辦理過任務的人。
+    - 退回 / 批准通知加上本次審批中實際辦理過任務的人；
+    - 只有系統管理員（SuperAdmin / System Admin (OCIO)）可設定 Coordinator 及 Reviewer 的負責單位，SAO 管理員暫無此頁的權限。
 - **VPSLA（NSOA）分支尚未有完整的端到端實跑記錄**，UAT 應優先覆蓋 [8.4](#84-主線-c--nsoavpsla)。
 - **投票截止時間可設為過去的時間**，系統不會阻止；請 Secretary 設定合理的時間。
 - **ELAT**：
@@ -991,7 +1009,7 @@ SAO 在 View Activity List 對一份待聯署的報告執行 **Transfer Report D
 ## 10. 常見問題
 
 **Q1：我是活動 OC，為甚麼在 Manage Activity Reports 看不到活動？**
-請確認：活動申請已獲批准；你在活動申請的 OC 名單上；左側選單有 **Organiser Centre → Manage Activity Reports**。
+請確認：活動申請已獲批准；你在活動申請的 OC 名單上，或是主辦組織在活動所屬屆別的 ExCo（唯讀人士只看到已開始撰寫的報告）；左側選單有 **Organiser Centre → Manage Activity Reports**。
 
 **Q2：為甚麼按 Start Endorsement 被拒絕？**
 常見原因：活動尚未結束；未勾選照片 / 影片同意聲明；手工新增的 OC 未填寫差異備註；有 OC 無法建立系統帳號。
@@ -1008,8 +1026,8 @@ SAO 在 View Activity List 對一份待聯署的報告執行 **Transfer Report D
 **Q6：Supervisor 看不到待辦？**
 如 Coordinator 指定了 Checker，Supervisor 的待辦要等 Checker 檢查通過後才出現。
 
-**Q7：報告被退回 Coordinator，學生需要做甚麼嗎？**
-不需要。報告仍在審批中（Submitted），由 Coordinator 重新分派。只有退回「Group Leaders」時才需要學生修改並重新聯署。
+**Q7：報告被退回 Checker 或前一環節，學生需要做甚麼嗎？**
+不需要。報告仍在審批中（Submitted），由被退回的環節繼續處理。只有退回「Group Leaders」時才需要學生修改並重新聯署。
 
 **Q8：VPSLA Member 選了 Return，報告會立即被退回嗎？**
 不會。Return 只是一票意見，由 Secretary 在共識環節看全體表態後決定。
