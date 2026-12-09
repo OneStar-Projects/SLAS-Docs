@@ -173,6 +173,26 @@
 - 出席更正（Part 4）沿用其本身的草稿衝突檢查，不受此版本號影響。
 - 資料：`ACTIVITY_REPORT.CONTENT_VERSION`、`LAST_EDITED_BY`、`LAST_EDITED_AT`（patch 0004_114）。不提供版本號的舊版頁面仍按原有「後存者覆蓋」行為運作。
 
+### 1.11 流程外調整 Checker 與 Supervisor（2026-12）
+
+按 2026-12-02 客戶意見，人員調動時不必退回報告重來：**SAO 管理員與 Coordinator** 可於「查閱活動清單」每行的「活動指導及審查員」按鈕打開對話框，分兩部分調整。每次調整都須填寫原因，並記入對話框下方的「變更記錄」（操作人、時間、新增 / 移除的人、原因）。
+
+**A. 審批中的活動報告**（只在該活動有報告正在審批時出現；Coordinator 尚未分派時只顯示提示）
+
+- **新增 Supervisor / Checker**：若本輪對應步驟正在進行（例如 Supervisors 推薦中），新增的人**立即收到待辦**，與其他人並行處理；若該步驟本輪已過或未到，新增的人**由下一輪開始參與**，系統提示操作人，並通知新增的人可唯讀查看該報告。
+- **移除 Supervisor / Checker**：其未完成的待辦即時取消（審批歷史顯示「已取消」及原因），之後的輪次不再指派給他；他**已處理過的歷史仍可查看**。若移除的是該步驟最後一位未處理的人，步驟按已有的決定繼續（例如其餘 Supervisor 均已推薦，即進入下一環節）。
+- 移除全部 Checker 即結束本輪檢查步驟；審批中的報告**至少要保留一位 Supervisor**。
+- 舊版流程（單一 Checker）中，若同時移除原 Checker 並新增另一位，待辦直接轉交新的 Checker。
+- 名單同時寫入本輪記錄，之後的修訂輪沿用調整後的名單。
+- **事故報告提醒**：調整後只剩一位 Supervisor，或唯一的 Supervisor 被換人時，系統檢查該活動的事故報告：翌日報告（R01）或兩星期報告（R14）已到期仍未提交，或有事故報告正等待 Supervisor 處理，會彈出提醒，**不阻止調整**。
+
+**B. 活動本身的 Supervisor / Checker 名單**
+
+- 活動的 Supervisor 名單即活動申請中確認的 Supervisors；Checker 名單新存於 `ACTIVITY_CHECKER`（patch 0004_115，已按各活動最近一次活動申請中 Checker 檢查任務的處理人回填）。活動申請中 Coordinator 指派 Checker 時，名單同步更新。
+- 此名單決定出席的手動補簽權限（見《活動出席》§2），以及 Checker 在「查閱活動清單」中可見的活動。名單一經保存即以名單為準，清空後不會回退到申請歷史。
+- 調整活動名單**不影響**正在進行中的活動申請審批，也不影響報告審批；報告審批中的人員須在 A 部分另行調整。
+- 新增的 Supervisor 須持有 Supervisor 角色，新增的 Checker 須持有 Activity Application Checker 角色。
+
 ---
 
 ## 2. 角色與職責
@@ -190,12 +210,14 @@
 | VPSLA Members | 審閱 | 由所選 VPSLA 審批小組載入，**主席自動排除在審閱名單外** | Approve / Neutral / Return；Return 要填寫意見 |
 | VPSLA Chairperson | 審批 | 所選小組的主席 | 成員表態期間唯讀；進入主席環節後批准 / 退回 |
 | Activity Application Reviewer／Delegate | 審批（非 NSOA） | 全體 Reviewer / Delegate 為候選人，Delegate 經代理設定解析 | 批准 / 退回 |
+| SAO 管理員、Coordinator | 流程外 | 持有 SAO 管理員或 Coordinator 角色者 | 隨時增減報告審批中的 Checker / Supervisor，以及活動本身的 Supervisor / Checker 名單（§1.11） |
 
 **分派時的系統校驗**：
 
 - 被指定為 Checker 的人**必須持有 Activity Application Checker 角色**，否則拒絕分派；
 - Coordinator 可調整 Supervisor 名單；名單不得為空；若新增並非該活動原有的 Supervisor，對方須已持有 Supervisor 角色。
 - Supervisors 不得為空。
+- Coordinator 分派之後，Checker / Supervisor 仍可由 SAO 管理員或 Coordinator 在流程外調整（§1.11），不必退回重來。
 
 ---
 
