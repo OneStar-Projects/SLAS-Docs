@@ -89,8 +89,8 @@
 | 發起環節 | 可選退回目標 | 實際去向 | 報告狀態 |
 |:--|:--|:--|:--|
 | Coordinator | **只有 Group Leader** | 流程結束 | 已退回 |
-| Checker | Coordinator / Group Leader | 回 Coordinator 分派環節 / 流程結束 | 已提交 / 已退回 |
-| Supervisor | Coordinator / Group Leader | 回 Coordinator 分派 / 流程結束 | 已提交 / 已退回 |
+| Checker | **只有 Group Leader**（要交回 Supervisor 則按「確認檢查完成」） | 流程結束 | 已退回 |
+| Supervisor | Checker（本輪有 Checker 時才可選）/ Group Leader | 回 Checker 檢查，之後重開一輪 Supervisor 推薦 / 流程結束 | 已提交 / 已退回 |
 | Activity Application Reviewer | 無選項 | 重跑 Supervisor 推薦輪次 | 已提交 |
 | VPSLA Secretary（選組） | 無選項 | 重跑 Supervisor 推薦輪次 | 已提交 |
 | VPSLA Secretary（共識） | 無選項 | 重跑 Supervisor 推薦輪次 | 已提交 |
@@ -103,7 +103,10 @@
 
 1. **只有「退回 Group Leader」會結束整個審批流程**並把報告轉為「已退回」；其餘退回都在同一輪審批之內流轉，報告維持「已提交」，Group Leader 不需要也不能介入。
 2. **審批後段（Reviewer / VPSLA 選組 / VPSLA 共識）的退回一律回到 Supervisor 推薦環節**，而不是退回 Group Leader。重跑時如果 Checker 已完成檢查，不會再次拉起 Checker 任務，只重建 Supervisor 會簽。
-3. **Supervisor 可選 Coordinator 或 Group Leader**。由首位確認退回者的去向決定路由；其他尚未處理的 Supervisor 任務不再繼續。
+3. **Supervisor 可選 Checker 或 Group Leader**（2026-12 客戶決定）。本輪沒有 Checker 時只能退回 Group Leader；任何一位 Supervisor 確認退回即時生效，由其選擇的去向決定路由，其他尚未處理的 Supervisor 任務不再繼續。
+4. **退回 Checker**：本輪指定的**全部 Checker** 都會再收到檢查待辦，任何一位處理即可。Checker 只能「確認檢查完成」（交回 Supervisors，重開一輪推薦，上一輪的推薦不沿用）或「退回 Group Leader」；Checker 不能修改報告內容。
+5. **不再設「退回 Coordinator」**：Coordinator 改以重新分派 Checker / Supervisor 處理人選問題。舊版流程中已在運行的審批同樣只提供上述去向。
+6. **退回 Group Leader 之後**：報告上 OC 名單內的全體 OC 須重新簽署；重新提交後，若有 Checker，Checker 須**重新檢查**，不沿用上一輪的檢查結論。
 
 ### 1.6 Checker 與 Supervisor 的並行門控
 
@@ -150,7 +153,7 @@
 4. 末簽啟動審批時，系統核對首次 Coordinator 分派的人選是否仍然有效：
    - **全部有效**：**跳過 Coordinator**，直接沿用原 Checker 與 Supervisors；原有 Checker 的必須**重新檢查**（不沿用上一輪的檢查結論），Supervisors 的待辦同樣在檢查完成前隱藏。
    - **任一失效**：仍交 Coordinator 重新分派，審批頁說明原因（沒有可沿用的分派記錄 / 原督導員已不是本活動督導員 / 原督導員帳號已停用 / 原初審員已不再持有角色 / 原初審員帳號已停用），並預填仍然有效的 Checker。
-5. 其後的檢查、Supervisors 會簽、NSOA 的 VPSLA 四環節或非 NSOA 的 Reviewer 審批，與首次提交**完全相同**，退回矩陣（§1.5）亦相同。修訂輪中如 Checker 選擇「退回 Coordinator」，同樣會出現 Coordinator 分派任務。
+5. 其後的檢查、Supervisors 會簽、NSOA 的 VPSLA 四環節或非 NSOA 的 Reviewer 審批，與首次提交**完全相同**，退回矩陣（§1.5）亦相同。
 6. 修訂輪被退回 Group Leader 時，報告轉「已退回」，出席更正保留；修訂後重新共簽，仍屬同一修訂輪，再次按第 4 步判斷是否跳過 Coordinator。
 7. 修訂輪獲批准後成為報告新的有效版本，各場次的出席更正同時寫入正式名單（版本 +1）；歷次輪次均可在審批歷史中追溯。
 
@@ -167,8 +170,8 @@
 | Group Leader | 流程外 | 活動建立人、活動 OC 成員，或活動所屬學生組織的組長（見 §1.2 門檻 3） | 建立 / 編輯報告、發起與撤回共簽 |
 | OC 成員 | 流程外 | 活動成員中角色屬於 OC 者 | 簽署；末簽觸發流程啟動 |
 | Coordinator | 分派 | 全體 Coordinator 為候選人 | 分派 / 退回 |
-| Activity Application Checker | 檢查 | Coordinator 可指定多人 | 檢查通過 / 退回 |
-| Supervisor | 推薦 | 由 Coordinator 確認或調整審批者 | 推薦 / 退回 Coordinator 或 Group Leader |
+| Activity Application Checker | 檢查 | Coordinator 可指定多人 | 檢查通過 / 退回 Group Leader |
+| Supervisor | 推薦 | 由 Coordinator 確認或調整審批者 | 推薦 / 退回 Checker（本輪有 Checker 時）或 Group Leader |
 | VPSLA Secretary | 選組傳閱、共識確認 | 全體 VPSLA Secretary 為候選人 | 選組傳閱、共識確認 / 退回 |
 | VPSLA Members | 審閱 | 由所選 VPSLA 審批小組載入，**主席自動排除在審閱名單外** | Approve / Neutral / Return；Return 要填寫意見 |
 | VPSLA Chairperson | 審批 | 所選小組的主席 | 成員表態期間唯讀；進入主席環節後批准 / 退回 |
@@ -204,8 +207,8 @@ flowchart TD
       JOIN --> AGG
     end
     SUB -. 環節內退回 .-> RG{退回目標}
-    RG -- Coordinator（Checker 或 Supervisor） --> C
-    RG -- Group Leader --> RET
+    RG -- Checker（僅 Supervisor 可選，本輪須有 Checker）<br/>重設檢查、重開一輪 --> SUB
+    RG -- Group Leader（Checker 或 Supervisor） --> RET
     SUB --> NS{NSOA?}
     NS -- 否 --> REV[Activity Application Reviewer<br/>／Delegate 審批]
     REV -- 批准 --> OK([結束：已批准])
@@ -235,13 +238,14 @@ flowchart TD
 ### ② Checker 檢查（可選）
 
 - **誰**：Coordinator 指定的 Activity Application Checkers；首位完成檢查後結束該節點。
-- **動作**：檢查通過（Supervisor 的待辦隨即出現）／ 退回至 Coordinator 或 Group Leader。
+- **動作**：檢查通過（Supervisor 的待辦隨即出現）／ 退回 Group Leader。Checker 只檢查，不能修改報告。
+- **被 Supervisor 退回時**：全部 Checker 再次收到待辦（任何一位處理即可），檢查通過後重開一輪 Supervisor 推薦。
 - 未指定 Checker 時本環節不存在，門控直接視為已完成。
 
 ### ③ Supervisors 推薦（會簽）
 
 - **誰**：Coordinator 確認的全體 Supervisor，並行處理。
-- **動作**：推薦／退回。退回 Coordinator 時保持「已提交」；退回 Group Leader 時本輪結束，報告轉「已退回」。
+- **動作**：推薦／退回。退回 Checker（本輪有 Checker 時才可選）時保持「已提交」；退回 Group Leader 時流程結束，報告轉「已退回」。
 - **門控**：有 Checker 而尚未檢查完成時，Supervisor 的待辦不會出現；即使繞過介面直接送出，系統層仍會拒絕。
 - **聚合**：全員推薦 → 進入下一階段；任一人退回 → 立即中止本輪並依退回目標路由。
 
@@ -293,7 +297,8 @@ flowchart TD
 | 發起共簽 | 全體 OC 成員（含直達簽署頁的連結） |
 | 全員簽署完成、流程啟動 | Group Leader + Coordinator |
 | 各審批環節到達 | 對應角色（**Checker 與 Supervisors 同時**收到） |
-| 退回（各來源） | 退回目標方（Group Leader / Coordinator / Checker / Supervisors / VPSLA Secretary） |
+| 退回 Group Leader（流程結束） | 報告 OC 名單上的全體 OC、提交人，以及曾在本次審批中處理過任務的所有職員（退回者本人除外）（「活動報告已退回」） |
+| 退回前一環節（Supervisor 退回 Checker、Reviewer / VPSLA Secretary 退回 Supervisor、Chairperson 退回 Secretary） | 曾在本次審批中處理過任務的所有人（提交人及退回者本人除外）（「活動報告已退回至前一步驟」，列明退回人、退回至的環節及原因）；被退回的環節另收一般待辦通知 |
 | 審批通過 | Group Leader + 全體 OC |
 | VPSLA 表態截止 | 未投票者以 Neutral 結算，流程進入 Secretary 共識確認；不是單純催辦 |
 | Group Leader 開啟報告修訂輪 | 全體 OC，另加首次分派的 Checker 與 Supervisors（「活動報告需要修訂」） |
@@ -353,4 +358,4 @@ flowchart TD
 | 審批通過即可起草，活動結束後才可發起共簽 | §1.2 門檻 1、4 |
 | 統一稱 Activity Report，並預載第 04 節活動目標 | §5 環節名稱；活動目標預載自活動申請的「活動目標闡述」，重新開啟草稿不會覆蓋已編輯內容 |
 
-目前 p2 已併入多名 Checker、Supervisor 退回 Coordinator、VPSLA 三選與截止、主席唯讀查看及 SAO 轉移起草權。請按第 1–5 節及操作指引驗證。SAO 轉移會把接手學生加入 OC 名單；不會自動移除原 OC。報告審批中的流程內退回與退回 Group Leader 後重新提交，應分開驗收；適用的修訂輪仍需 Checker 重新檢查。
+目前 p2 已併入多名 Checker、Supervisor 退回 Checker 或 Group Leader（2026-12 起不再設退回 Coordinator）、VPSLA 三選與截止、主席唯讀查看及 SAO 轉移起草權。請按第 1–5 節及操作指引驗證。SAO 轉移會把接手學生加入 OC 名單；不會自動移除原 OC。報告審批中的流程內退回與退回 Group Leader 後重新提交，應分開驗收；適用的修訂輪仍需 Checker 重新檢查。

@@ -91,8 +91,8 @@ flowchart TD
 | 活動 OC（含活動建立人、所屬學生組織 Group Leader） | 起草及修改報告、發起及撤回聯署、簽署；查看問卷即時統計 |
 | 活動參與者（曾簽到者） | 匿名填寫問卷，每人一次 |
 | Coordinator | 分派 Checker 與 Supervisors，或退回學生 |
-| Activity Application Checker | 檢查通過，或退回 Coordinator / 學生 |
-| Supervisor | 推薦，或退回 Coordinator / 學生；修訂問卷 AI 總結；填寫 ELAT 資料 |
+| Activity Application Checker | 檢查通過，或退回學生 |
+| Supervisor | 推薦，或退回 Checker（本輪有 Checker 時）/ 學生；修訂問卷 AI 總結；填寫 ELAT 資料 |
 | Activity Application Reviewer／Delegate | 批准或退回（非 NSOA） |
 | VPSLA Secretary | 選擇傳閱小組及投票截止時間；看投票結果後確認共識或退回（NSOA） |
 | VPSLA Members | 表態：Approve / Neutral / Return（NSOA） |
@@ -543,8 +543,7 @@ flowchart TD
       CHK -->|"檢查通過"| SUP
       G -->|"否"| SUP["全體 Supervisor 推薦<br/>填寫 ELAT 資料"]
     end
-    CHK -->|"退回 Coordinator"| E
-    SUP -->|"退回 Coordinator"| E
+    SUP -->|"退回 Checker（本輪有 Checker 時）"| CHK
     CHK -->|"退回學生"| RET
     SUP -->|"退回學生"| RET
     SUB --> NS{"NSOA?"}
@@ -564,7 +563,8 @@ flowchart TD
 
 !!! note "退回的兩種去向"
     - **退回學生**（畫面選項「Group Leaders」）：本輪審批結束，報告轉「Returned」，OC 修改後**必須重新發起聯署、全體 OC 重新簽署**。
-    - **退回 Coordinator**，以及 Reviewer、VPSLA Secretary 的退回（重跑檢查與推薦）：審批仍在進行，報告維持「Submitted」，OC 不需要做任何事。
+    - **退回前一環節**（Supervisor 退回 Checker；Reviewer、VPSLA Secretary 退回重跑推薦；Chairperson 退回 Secretary）：審批仍在進行，報告維持「Submitted」，OC 不需要做任何事。
+    - 不設「退回 Coordinator」：分派人選有問題時，由 Coordinator 重新分派 Checker / Supervisor。
 
     **所有退回都必須填寫意見**，未填寫時退回按鈕不可按。
 
@@ -608,9 +608,13 @@ flowchart TD
 ![Checker 確認檢查](images/activity-report/r30-checker-confirm.png)
 
 - **Confirm Checked**：檢查通過，Supervisor 的待辦隨即出現。
-- **Return**：在 **Return To** 選擇退回 **Coordinator**（重新分派，報告維持 Submitted）或 **Group Leaders**（退回學生），並填寫意見。
+- **Return**：**Return To** 固定為 **Group Leaders**（退回學生），填寫意見後提交。
+- Checker 只檢查，不能修改報告內容。
 
 ![Checker 退回選項](images/activity-report/r20-checker-return-options.png)
+
+!!! note "被 Supervisor 退回 Checker"
+    Supervisor 退回 Checker 時，本輪指定的**全部 Checker** 都會再收到檢查待辦，任何一位處理即可：**Confirm Checked** 交回 Supervisors 重新推薦（新一輪，上一輪的推薦不沿用），或 **Return** 退回學生。
 
 !!! note "多位 Checker"
     指派多位 Checker 時，**第一位**處理（檢查通過或退回）的人即決定結果，其他人的檢查任務自動取消。
@@ -633,12 +637,12 @@ Supervisor 的審批頁除報告全文外，還有兩個 Supervisor 專屬區塊
 
     ![Supervisor 推薦](images/activity-report/r35-supervisor-recommend.png)
 
-- **Return**：在 **Return To** 選擇 **Coordinator** 或 **Group Leaders**，填寫意見後點 **Return**。
+- **Return**：在 **Return To** 選擇 **Checker**（只在本輪有 Checker 時出現）或 **Group Leaders**（退回學生），填寫意見後點 **Return**。本輪沒有 Checker 時，只能退回學生。
 
     ![Supervisor 退回選項](images/activity-report/r34-supervisor-return-options.png)
 
 !!! note "多位 Supervisor"
-    **全體 Supervisor 都推薦**才算通過；任一位退回，本輪推薦即中止，其他 Supervisor 的任務一併取消。
+    **全體 Supervisor 都推薦**才算通過；任一位退回即時生效，本輪推薦中止，其他 Supervisor 的任務一併取消。
 
 ### 5.6 Activity Application Reviewer 審批（非 NSOA）
 
@@ -667,7 +671,7 @@ NSOA 活動在全體 Supervisor 推薦後，改由 VPSLA 審批：
 
 ![被退回的報告](images/activity-report/r21-returned-report.png)
 
-OC 修改後點 **Start Endorsement**，**全體 OC 必須重新簽署一輪**才會再次進入審批——上一輪的簽署不會沿用。歷次審批記錄及意見都保留，可在審批記錄中逐輪查看。
+OC 修改後點 **Start Endorsement**，報告 OC 名單上的**全體 OC 必須重新簽署一輪**才會再次進入審批——上一輪的簽署不會沿用。重新提交後，若有 Checker，Checker 須**重新檢查**，不沿用上一輪的結論。歷次審批記錄及意見都保留，可在審批記錄中逐輪查看。
 
 ### 5.9 審批結果與通知
 
@@ -680,7 +684,9 @@ OC 修改後點 **Start Endorsement**，**全體 OC 必須重新簽署一輪**�
 | 發起聯署 | 全體 OC |
 | 進入某審批環節 | 該環節的審批人 |
 | 進入 VPSLA 表態 | 小組成員；Chairperson 收到唯讀查看通知 |
-| 退回、批准 | 原有收件人（學生 / OC），**加上本次審批中實際辦理過任務的人**；去重，並排除做出決定的人本人 |
+| 批准 | 提交人及活動 OC，**加上本次審批中實際辦理過任務的人**；去重，並排除做出決定的人本人 |
+| 退回學生 | 提交人及**報告 OC 名單上的全體 OC**，加上本次審批中實際辦理過任務的人；排除退回者本人 |
+| 退回前一環節 | 本次審批中實際辦理過任務的所有人（「Activity Report Returned to an Earlier Step」，列明退回人、退回至的環節及原因）；排除提交人及退回者本人。被退回的環節另收一般待辦通知 |
 
 ### 5.10 出席修訂與報告修訂輪
 
